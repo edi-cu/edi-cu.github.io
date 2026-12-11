@@ -1,0 +1,14 @@
+h1{min-height:2.4em}
+.road{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:12px}
+.road li{display:flex;gap:8px;align-items:center;padding:8px 16px;border:1px dashed var(--line);border-radius:30px;color:var(--muted)}
+.road .open{border:2px solid var(--violet);color:var(--text);box-shadow:0 0 18px #a855f766}
+.term{max-width:640px;background:#08050d;color:#e9dcff;border:1px solid var(--line);border-radius:14px;padding:14px 18px;font-family:ui-monospace,Consolas,Vazirmatn,monospace}
+#out{max-height:240px;overflow:auto}#out p{white-space:pre-wrap;color:inherit;margin:0 0 10px}
+.term label{display:flex;gap:8px}.term input{flex:1;min-width:0;background:none;border:0;color:inherit;font:inherit}
+.cat{position:fixed;right:18px;bottom:0;z-index:20;width:76px;height:52px;border:2px solid #a855f7;border-bottom:0;border-radius:36px 36px 0 0;background:#2e1545;display:flex;gap:10px;justify-content:center;align-items:center;cursor:pointer;transition:height .2s}
+.cat::before,.cat::after{content:"";position:absolute;top:-12px;border:11px solid transparent;border-bottom:18px solid #a855f7;border-top:0}.cat::before{left:7px}.cat::after{right:7px}
+.cat:hover{height:60px}.eye{width:15px;height:18px;border-radius:50%;background:#fff;display:grid;place-items:center}.eye i{width:7px;height:10px;border-radius:50%;background:#14061f}
+.cat.meow{animation:hop .5s}@keyframes hop{50%{transform:translateY(-18px)}}
+.cat.meow .eye{height:3px;overflow:hidden}
+.meow::after{content:attr(data-meow);top:-42px;right:0;border:0;padding:2px 12px;border-radius:14px;background:#a855f7;color:#14061f;font-weight:700}
+footer{padding-bottom:80px}

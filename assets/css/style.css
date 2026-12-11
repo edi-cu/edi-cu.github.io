@@ -55,3 +55,12 @@ nav a{position:relative}nav a::after{content:"";position:absolute;inset:auto 0 -
 .social svg{width:26px;height:26px;fill:currentColor}
 .social a:hover,.social .discord:hover{transform:translateY(-5px);border-color:var(--violet);box-shadow:0 0 20px #a855f788}
 footer .love{width:auto}
+:root[data-theme=light]{--bg:#f8f5fd;--panel:#fff;--line:#ddd0f0;--violet:#7c3aed;--text:#1d1230;--muted:#55466d;color-scheme:light}
+[data-theme=light] header{background:linear-gradient(#fffe,#fffe) padding-box,linear-gradient(110deg,var(--line) 30%,var(--violet) 50%,var(--line) 70%) border-box;background-size:100%,250% 100%;box-shadow:0 8px 30px #4c1d9522}
+[data-theme=light] .btn:not(.ghost),[data-theme=light] .lang [aria-current],[data-theme=light] .now .badge{color:#fff}
+.theme{background:var(--panel);border:1px solid var(--line);border-radius:50%;width:36px;height:36px;cursor:pointer;transition:transform .4s}.theme:hover{transform:rotate(180deg);border-color:var(--violet)}
+.skills{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.skills li{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:126px;padding:14px;text-align:center;background:var(--bg);border:1px solid var(--line);border-radius:18px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.skills li:hover{transform:translateY(-6px) scale(1.03);border-color:var(--violet);box-shadow:0 10px 28px #a855f755}
+.logos{display:flex;gap:12px;font-size:2.2rem;line-height:1.2;direction:ltr}.logos b{display:block;width:40px;height:40px}.logos svg{width:100%;height:100%;fill:currentColor}
+.python{color:#4b8bbe}.git{color:#f05032}.html5{color:#e34f26}.css3{color:#1572b6}.javascript{color:#d9b700}
