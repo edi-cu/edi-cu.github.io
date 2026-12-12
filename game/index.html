@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>جرات یا حقیقت</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍾</text></svg>">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#07060f;--pink:#ff3d9a;--blue:#38bdf8;--violet:#a78bfa;--glass:rgba(255,255,255,.06);--line:rgba(255,255,255,.1);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{margin:0;padding:0;box-sizing:inherit;font-family:'Vazirmatn',Tahoma,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:#fff;min-height:100vh;overflow-x:hidden;position:relative}
+.orb{position:fixed;width:60vmax;height:60vmax;border-radius:50%;opacity:.35;z-index:0}
+.o1{background:radial-gradient(circle,#7c3aed,transparent 65%);top:-25vmax;right:-20vmax}.o2{background:radial-gradient(circle,#ec4899,transparent 65%);bottom:-28vmax;left:-20vmax;animation-delay:-9s}
+@keyframes drift{to{transform:translate(8vmax,6vmax) scale(1.15)}}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:50}
+.wrap{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:18px 16px 30px;display:flex;flex-direction:column;align-items:center}
+h1{font-size:2.3rem;font-weight:800;background:linear-gradient(120deg,#ff3d9a,#a78bfa,#38bdf8,#ff3d9a);background-size:250%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite;margin-top:8px}
+@keyframes shine{to{background-position:250% 0}}
+.sub{color:#8b8aa8;font-size:.9rem;margin:2px 0 18px}
+.card{width:100%;background:var(--glass);border:1px solid var(--line);border-radius:22px;padding:16px;margin-bottom:12px}
+.ct{font-size:.85rem;color:#c4b5fd;font-weight:600;margin-bottom:10px}
+.prow{display:flex;gap:8px;margin-bottom:8px;animation:pop .3s}
+@keyframes pop{from{opacity:0;transform:scale(.9)}}
+.prow input{flex:1;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:12px;color:#fff;padding:10px 12px;font-size:.95rem;outline:none}
+.prow input:focus{border-color:var(--violet);box-shadow:0 0 0 3px rgba(167,139,250,.2)}
+.x{width:38px;border:0;border-radius:12px;background:rgba(244,63,94,.15);color:#fb7185;font-size:1.2rem;cursor:pointer}
+.add{width:100%;padding:10px;border:1px dashed rgba(167,139,250,.4);background:none;color:var(--violet);border-radius:12px;cursor:pointer;font-size:.9rem}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opt{flex:1;min-width:90px;padding:11px 6px;text-align:center;border-radius:13px;background:rgba(255,255,255,.05);border:2px solid transparent;color:#b4b3cc;font-size:.88rem;cursor:pointer;transition:.2s}
+.opt.on{border-color:var(--violet);background:rgba(167,139,250,.2);color:#fff;font-weight:600;box-shadow:0 0 18px rgba(167,139,250,.3)}
+.big{width:100%;padding:16px;border:0;border-radius:18px;font-size:1.15rem;font-weight:800;color:#fff;cursor:pointer;background:linear-gradient(135deg,#a78bfa,#ff3d9a);box-shadow:0 10px 30px rgba(255,61,154,.4);transition:.2s;animation:beat 2.4s infinite}
+@keyframes beat{50%{box-shadow:0 10px 44px rgba(255,61,154,.65)}}
+.big:active{transform:scale(.97)}
+#game{display:none;width:100%;flex-direction:column;align-items:center}
+.stage{position:relative;width:min(92vw,400px);aspect-ratio:1;margin:30px 0 20px}
+.ring{position:absolute;inset:6%;border-radius:50%;border:1px solid var(--line);background:radial-gradient(circle,rgba(167,139,250,.12),transparent 68%)}
+.ring::before{content:'';position:absolute;inset:-2px;border-radius:50%;padding:2px;background:conic-gradient(from 0deg,transparent,var(--pink),transparent 40%,var(--blue),transparent 80%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.7}
+@keyframes rot{to{transform:rotate(360deg)}}
+.pl{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:3px;transition:.35s;z-index:2}
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:1.1rem;border:2px solid rgba(255,255,255,.25);box-shadow:0 4px 14px rgba(0,0,0,.5);transition:.35s}
+.pl span{font-size:.75rem;color:#cfcee6;max-width:78px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-shadow:0 1px 6px #000}
+.pl.head .av{transform:scale(1.35);border-color:var(--pink);box-shadow:0 0 0 4px rgba(255,61,154,.25),0 0 30px var(--pink)}
+.pl.tail .av{transform:scale(1.25);border-color:var(--blue);box-shadow:0 0 0 4px rgba(56,189,248,.25),0 0 30px var(--blue)}
+.pl.head span{color:#ff9ccb;font-weight:700}.pl.tail span{color:#93d8fb;font-weight:700}
+.pl.dim{opacity:.4}
+.bottle{position:absolute;left:50%;top:50%;width:15%;height:50%;margin:-25% 0 0 -7.5%;z-index:3;will-change:transform}
+.bottle svg{width:100%;height:100%;overflow:visible}
+.status{text-align:center;font-size:1.08rem;font-weight:600;min-height:3em;color:#e9d5ff;line-height:1.7;margin-bottom:8px}
+.status b.a{color:#93d8fb}.status b.q{color:#ff9ccb}
+.flip{perspective:900px;width:100%;margin-bottom:14px}
+.qc{position:relative;min-height:170px;border-radius:24px;transition:transform .7s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.qc.show{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:24px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px;text-align:center;border:1px solid var(--line)}
+.front{background:linear-gradient(145deg,rgba(167,139,250,.18),rgba(255,61,154,.12));font-size:3rem}
+.front small{font-size:.9rem;color:#9a99b8;margin-top:6px}
+.back{transform:rotateY(180deg);background:rgba(10,8,24,.85);line-height:1.9;font-size:1.12rem}
+.back .tag{font-size:.8rem;font-weight:700;padding:3px 14px;border-radius:20px;margin-bottom:12px}
+.qc.truth .back{box-shadow:0 0 40px rgba(56,189,248,.35);border-color:rgba(56,189,248,.5)}.qc.truth .tag{background:rgba(56,189,248,.2);color:#7dd3fc}
+.qc.dare .back{box-shadow:0 0 40px rgba(255,61,154,.4);border-color:rgba(255,61,154,.5)}.qc.dare .tag{background:rgba(255,61,154,.2);color:#ff9ccb}
+.btns{display:flex;gap:10px;width:100%;margin-bottom:14px}
+.btn{flex:1;padding:14px 8px;border:0;border-radius:16px;color:#fff;font-weight:800;font-size:1rem;cursor:pointer;transition:.2s}
+.btn:active{transform:scale(.95)}.btn:disabled{opacity:.35;cursor:not-allowed}
+.spin{background:linear-gradient(135deg,#8b5cf6,#6d28d9);box-shadow:0 8px 24px rgba(109,40,217,.5);flex:1.4}
+.tr{background:linear-gradient(135deg,#38bdf8,#0284c7);box-shadow:0 8px 24px rgba(2,132,199,.45)}
+.dr{background:linear-gradient(135deg,#ff3d9a,#be185d);box-shadow:0 8px 24px rgba(190,24,93,.5)}
+.top{display:flex;width:100%;justify-content:space-between;align-items:center;margin-bottom:4px}
+.ghost{background:none;border:1px solid var(--line);color:#a09fbd;padding:8px 14px;border-radius:12px;cursor:pointer;font-size:.85rem}
+.lg{display:flex;gap:16px;font-size:.78rem;color:#9a99b8;margin-bottom:6px}.lg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-left:5px}
+.ver{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom,0px));right:12px;z-index:60;font-size:.72rem;color:#8b8aa8;background:var(--glass);border:1px solid var(--line);padding:3px 10px;border-radius:20px;direction:ltr;}
+.opt small{display:block;font-size:.7rem;color:#8b8aa8;margin-top:3px;font-weight:400}
+.rug{position:absolute;inset:0;display:none;pointer-events:none}.rug.on{display:block}.rug svg{width:100%;height:100%;filter:drop-shadow(0 8px 14px #000a)}
+.pl{gap:4px}
+.pl .av{position:relative;width:clamp(42px,12vw,60px);height:clamp(48px,13.5vw,68px);border-radius:0;border:0;box-shadow:none;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);font-size:clamp(1.3rem,5vw,1.9rem)}
+.pl .av::before{content:'';position:absolute;inset:3px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:radial-gradient(circle at 50% 35%,#3b3470,#0d0b1f)}
+.pl .av i{position:relative;font-style:normal;line-height:1}
+.pl span{background:rgba(8,6,20,.88);border:1.5px solid #fff3;padding:2px 10px;border-radius:20px;font-size:.84rem;font-weight:600;color:#fff;max-width:110px;text-shadow:none;box-shadow:0 2px 8px #000a}
+.pl.head .av,.pl.tail .av{border-color:transparent;box-shadow:none;transform:scale(1.3)}
+.pl.head{filter:drop-shadow(0 0 14px #ff3d9a)}.pl.tail{filter:drop-shadow(0 0 14px #38bdf8)}
+.pl.head span{color:#fff;background:#9d174d}.pl.tail span{color:#fff;background:#075985}
+.pl.head::before,.pl.tail::before{position:absolute;top:-26px;font-size:1.3rem}
+.pl.head::before{content:'👑'}.pl.tail::before{content:'🎤'}
+.pl.dim{opacity:.55}
+.nx{background:linear-gradient(135deg,#22c55e,#15803d);box-shadow:0 8px 24px rgba(21,128,61,.5)}
+.pl .av{clip-path:none;border-radius:50%;border:3px solid;background:#17132f;width:clamp(36px,10vw,50px);height:clamp(36px,10vw,50px);font-size:clamp(1.1rem,4.2vw,1.6rem);display:grid;place-items:center}
+.pl .av::before{display:none}
+.pl span{max-width:84px;font-size:.76rem;padding:2px 8px}
+.pl.head .av{border-color:#ff3d9a!important;transform:scale(1.15)}.pl.tail .av{border-color:#38bdf8!important;transform:scale(1.15)}
+.pl.head::before,.pl.tail::before{content:none}
+.pl.head::after,.pl.tail::after{position:absolute;top:-30px;left:50%;transform:translateX(-50%);font-size:1.35rem;line-height:1}
+.pl.head::after{content:'👑'}.pl.tail::after{content:'🎤'}
+#panel{position:relative;z-index:10}
+.ver{cursor:pointer}
+.thm{position:fixed;bottom:calc(8px + env(safe-area-inset-bottom,0px));left:12px;z-index:60;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--glass);font-size:1.1rem;cursor:pointer}
+.ov{position:fixed;inset:0;z-index:100;background:#000b;display:flex;align-items:center;justify-content:center;padding:18px}
+.logbox{width:100%;max-width:420px;max-height:80vh;overflow-y:auto;background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:20px 18px;box-shadow:0 20px 60px #000a}
+.logbox h2{font-size:1.15rem;margin-bottom:12px;color:#c4b5fd}
+.logbox h3{font-size:.95rem;margin:12px 0 6px;color:var(--pink)}
+.logbox li{font-size:.88rem;line-height:1.9;margin-right:18px}
+.logbox button{margin-top:16px;width:100%;padding:12px;border:0;border-radius:14px;font-weight:800;font-size:1rem;color:#fff;cursor:pointer;background:linear-gradient(135deg,#a78bfa,#ff3d9a)}
+body.light{--bg:#f4f1ff;--glass:rgba(255,255,255,.8);--line:rgba(60,40,120,.18);color:#241a45;color-scheme:light}
+body.light .orb{opacity:.2}
+body.light .sub{color:#6b6591}
+body.light .ct,body.light .logbox h2{color:#6d28d9}
+body.light .prow input{background:#fff;color:#241a45}
+body.light .opt{background:rgba(255,255,255,.75);color:#4a4470}
+body.light .opt.on{background:rgba(124,58,237,.14);color:#241a45;border-color:#7c3aed;box-shadow:none}
+body.light .opt small,body.light .ver{color:#6b6591}
+body.light .status{color:#4c1d95}
+body.light .status b.a{color:#0369a1}body.light .status b.q{color:#be185d}
+body.light .front small{color:#6b6591}
+body.light .back{background:#fff;color:#241a45}
+body.light .ghost{color:#4a4470}
+body.light .qc.truth .tag{color:#0369a1}body.light .qc.dare .tag{color:#be185d}
+body.light .ov{background:#2a1f5566}
+.lgo{width:84px;height:84px;object-fit:contain;margin-top:6px;filter:drop-shadow(0 0 8px #a855f7aa)}
+.logbox button.alt{margin-top:8px;background:none;border:1px solid var(--line);color:inherit;font-weight:600;font-size:.88rem}
+body.light{--line:rgba(60,40,120,.4);--glass:#fff}
+body.light .card{box-shadow:0 3px 12px rgba(60,40,120,.18)}
+body.light .opt{border-color:rgba(60,40,120,.28)}
+body.light .prow input{border-color:rgba(60,40,120,.4)}
+body.light .add{border-color:#7c3aed;color:#6d28d9}
+body.light .face{border-color:rgba(60,40,120,.4)}
+body.light .lgo{filter:none}
+</style>
+</head>
+<body>
+<div class="orb o1"></div><div class="orb o2"></div><canvas id="fx"></canvas><div class="ver" id="ver" onclick="showLog()">v1.7</div><button class="thm" id="thm" onclick="toggleTheme()" aria-label="theme">☀️</button><div class="ov" id="log" style="display:none"></div>
+<div class="wrap">
+<div id="setup" style="width:100%;display:flex;flex-direction:column;align-items:center">
+  <img class="lgo" alt="EDI" src="data:image/png;base64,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"><h1>🍾 جرات یا حقیقت</h1><div class="sub">بطری رو بچرخون، سرنوشت تصمیم می‌گیره</div>
+  <div class="card"><div class="ct">👥 بازیکن‌ها</div><div id="plist"></div><button class="add" onclick="addP()">＋ اضافه کردن بازیکن</button></div>
+  <div class="card"><div class="ct">حالت بازی</div><div class="opts" id="modes">
+    <div class="opt on" data-v="normal">🎯 عادی</div><div class="opt" data-v="bottle">🍾 بطری + سوال</div><div class="opt" data-v="only">✨ فقط بطری</div></div></div>
+  <div class="card" id="spcard" style="display:none"><div class="ct">تعداد چرخش</div><div class="opts" id="spins">
+    <div class="opt on" data-v="1">🍾 یک چرخش<small>سر = جواب‌دهنده، ته = سوال‌کننده</small></div><div class="opt" data-v="2">🍾🍾 دو چرخش<small>اول سوال‌کننده، بعد جواب‌دهنده</small></div></div></div>
+  <div class="card" id="lvcard"><div class="ct">سطح سوالات</div><div class="opts" id="levels">
+    <div class="opt on" data-v="دوستانه">دوستانه</div><div class="opt" data-v="متوسط">متوسط</div><div class="opt" data-v="خفن">خفن</div><div class="opt" data-v="+18">+۱۸</div></div></div>
+  <button class="big" onclick="start()">شروع بازی ▶</button>
+</div>
+
+<div id="game">
+  <div class="top"><button class="ghost" onclick="back()">→ بازگشت</button><button class="ghost" onclick="togglePanel()">🎨 ظاهر</button><button class="ghost" id="snd" onclick="toggleSnd()">🔊</button></div>
+  <div class="card" id="panel" style="display:none"><div id="skp"><div class="ct">شکل بطری</div><div class="opts" id="skins"></div></div><div class="ct" style="margin-top:12px">قالی</div><div class="opts" id="rugs"></div></div>
+  <div class="stage" id="stage">
+    <div class="rug" id="rug"></div><div class="ring"></div>
+    <div class="bottle" id="bottle">
+      <svg viewBox="0 0 60 200">
+        <defs>
+          <linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#0f5132"/><stop offset=".35" stop-color="#34d399"/><stop offset=".6" stop-color="#10b981"/><stop offset="1" stop-color="#064e3b"/></linearGradient>
+          <linearGradient id="lq" x1="0" x2="1"><stop offset="0" stop-color="#be185d"/><stop offset=".5" stop-color="#ff3d9a"/><stop offset="1" stop-color="#831843"/></linearGradient>
+        </defs>
+        <path d="M22 6h16v8h-2v34c0 12 14 18 14 36v92c0 6-4 12-12 12H22c-8 0-12-6-12-12V84c0-18 14-24 14-36V14h-2z" fill="url(#gl)" stroke="rgba(255,255,255,.45)" stroke-width="1"/>
+        <path d="M13 110h34v66c0 6-3 9-9 9H22c-6 0-9-3-9-9z" fill="url(#lq)" opacity=".85"/>
+        <rect x="13" y="128" width="34" height="30" fill="#fff" opacity=".92"/><text x="30" y="148" text-anchor="middle" font-size="10" font-weight="800" fill="#831843">TOD</text>
+        <rect x="20" y="2" width="20" height="9" rx="2" fill="#ff3d9a"/>
+        <path d="M17 92c-1 30-1 70 0 88" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".4" fill="none"/>
+        <path d="M26 20v26" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".45"/>
+      </svg>
+    </div>
+    
+  </div>
+  <div class="status" id="status"></div>
+  <div class="flip" id="flipw"><div class="qc" id="qc">
+    <div class="face front">🎴<small>یه کارت انتخاب کن</small></div>
+    <div class="face back"><div class="tag" id="tag"></div><div id="qt"></div></div>
+  </div></div>
+  <div class="btns" id="btns"></div>
+</div>
+</div>
+
+<script>
+const truths = {
+"دوستانه":["آخرین باری که خجالت کشیدی کی بود؟","بیشترین ترسی که داری چیه؟","اگر فقط ۲۴ ساعت زنده بمونی چیکار می‌کنی؟","بدترین عادتت چیه؟","تا حالا به کسی دروغ مهمی گفتی؟","کدوم عادت بچگی‌تو هنوز داری؟","اگر بتونی یکی از دوستاتو عوض کنی کیو انتخاب می‌کنی؟","تا حالا شده از کسی بدت بیاد ولی بهش نگفته باشی؟","بیشترین پشیمانی زندگیت چیه؟","اگر بتونی یه قدرت ماورایی داشته باشی چی می‌خوای؟","کدوم آهنگو مخفیانه گوش می‌دی؟","تا حالا شده تو جمع خجالت‌زده بشی؟","اگر بتونی به ۱۰ سال پیش خودت حرف بزنی چی می‌گی؟","بیشترین چیزی که ازش می‌ترسی چیه؟","تا حالا چیزی رو پنهان کردی که بعداً لو رفت؟","کدوم فیلم رو بیشتر از ۳ بار دیدی؟","اگر بتونی جای یکی از افراد این جمع باشی کیو انتخاب می‌کنی؟","تا حالا به خاطر کسی دروغ گفتی؟","بیشترین مدتی که بدون موبایل موندی چقدر بوده؟","اگر بتونی یه مهارت جدید یاد بگیری چی می‌خوای؟","تا حالا از کسی کپی کردی؟","کدوم غذا رو هیچ‌وقت نمی‌خوری؟","اگر بتونی یه روز جای یه حیوون باشی چی می‌شی؟","تا حالا تو خواب حرف زدی یا راه رفتی؟","بیشترین چیزی که تو اینستاگرام وقتت رو می‌گیره چیه؟","اگر بتونی یه خاطره رو برای همیشه نگه داری کدوم رو انتخاب می‌کنی؟","تا حالا شده به کسی حسادت کنی ولی به روی خودت نیاری؟","کدوم فصل سال رو بیشتر دوست داری و چرا؟","اگر بتونی یه چیز از شخصیتت رو تغییر بدی چی رو عوض می‌کنی؟","تا حالا شده یه راز بزرگ رو پیش خودت نگه داری؟","بیشترین پولی که تا حالا یکجا خرج کردی برای چی بوده؟","اگر بتونی با یه شخصیت کارتونی ملاقات کنی کیو انتخاب می‌کنی؟","تا حالا شده از یه فیلم یا سریال خیلی گریه کنی؟","کدوم عادت خوبتو بیشتر از همه دوست داری؟","اگر بتونی یه روز کامل تنهایی داشته باشی چیکار می‌کنی؟","تا حالا شده به کسی قولی بدی که نتونی عمل کنی؟","بیشترین مدتی که بیدار موندی چقدر بوده؟","اگر بتونی اسم جدید برای خودت انتخاب کنی چی می‌ذاری؟","تا حالا شده تو جمع حرفی بزنی که بعدش پشیمون شی؟","کدوم مهارت رو دوست داری یاد بگیری ولی تنبلی می‌کنی؟"],
+"متوسط":["تا حالا عاشق کسی شدی که نتونستی بهش بگی؟","بدترین چیزی که پشت سر یکی از دوستات گفتی چیه؟","اگر بتونی ذهن یکی از افراد این جمع رو بخونی کیو انتخاب می‌کنی؟","تا حالا چیزی دزدیدی؟ چی بوده؟","بیشترین پولی که برای یه چیز بی‌ارزش خرج کردی چقدر بوده؟","کدوم رازتو از بقیه مخفی می‌کنی؟","تا حالا به کسی حسادت کردی؟ به کی؟","اگر بتونی یه نفر رو از این جمع حذف کنی کیو انتخاب می‌کنی؟","تا حالا شده به کسی پیام بدی و بعد پشیمون شی؟","بدترین تعریف یا توهینی که بهت شده چیه؟","تا حالا برای جلب توجه کسی خودتو عوض کردی؟","اگر بتونی یه راز بزرگ از یکی از افراد این جمع بدونی می‌خوای بدونی؟","تا حالا تو رابطه دروغ گفتی؟","بیشترین مدتی که با کسی قهر کردی چقدر بوده؟","اگر بتونی ظاهر یکی از افراد این جمع رو تغییر بدی کی و چی؟","تا حالا از کسی کینه داشتی؟","کدوم عادت بدتو بیشتر از همه دوست نداری؟","اگر بتونی یه روز جای والدینت باشی چیکار می‌کنی؟","تا حالا چیزی رو که مال بقیه بوده بدون اجازه استفاده کردی؟","بیشترین چیزی که تو زندگیت پشیمونت کرده چیه؟","تا حالا به کسی قولی دادی که نتونستی عمل کنی؟","اگر بتونی یکی از خاطراتت رو پاک کنی کدوم رو پاک می‌کنی؟","تا حالا تو جمع دروغ گفتی که خجالت نکشی؟","کدوم فرد از این جمع بیشتر از همه برات جذابه (از نظر شخصیت)؟","تا حالا از کسی تقلید کردی که بقیه نفهمن؟","اگر بتونی یه راز از گذشته‌ت رو فاش کنی چی می‌گی؟","تا حالا شده به خاطر ظاهر کسی قضاوتش کنی؟","بیشترین دروغی که تا حالا ساختی چی بوده؟","اگر بتونی یکی از افراد این جمع رو مجبور کنی یه کار خجالت‌آور انجام بده کیو انتخاب می‌کنی؟","تا حالا شده حس کنی یکی از دوستات بهت خیانت کرده؟","کدوم موضوع رو هیچ‌وقت حاضر نیستی با خانواده‌ت در موردش حرف بزنی؟","تا حالا شده برای اینکه کسی رو از دست ندی دروغ بگی؟","اگر بتونی یه نامه به خودِ ۱۰ سال بعدت بنویسی چی توش می‌نویسی؟","تا حالا شده کسی رو ناامید کنی و بعدش پشیمون بشی؟","بیشترین مدتی که کسی رو بلاک کردی چقدر بوده؟","اگر بتونی یه عادت بد یکی از افراد این جمع رو بهش بگی کدوم رو می‌گی؟","تا حالا شده تو یه موقعیت اجتماعی خیلی ناجور گیر بیفتی؟","کدوم ترس کودکیت هنوز هم گاهی سراغت میاد؟","تا حالا شده به کسی بگی «دوستت دارم» در حالی که واقعاً این حس رو نداشتی؟","اگر بتونی یکی از تصمیم‌های بزرگ زندگیت رو عوض کنی کدوم رو عوض می‌کنی؟"],
+"خفن":["تا حالا کسیو فریب دادی یا گول زدی؟","بدترین رازی که تا حالا از همه مخفی کردی چیه؟","اگر مجبور شی یکی از افراد این جمع رو از زندگیت حذف کنی کیو انتخاب می‌کنی؟","تا حالا به کسی خیانت کردی (عاطفی یا غیرعاطفی)؟","کثیف‌ترین فکری که در مورد یکی از افراد این جمع داشتی چیه؟","اگر بتونی یه لحظه از گذشته‌تو پاک کنی کدوم لحظه رو پاک می‌کنی؟","تا حالا کاری کردی که ازش خیلی پشیمون باشی؟","اگر بتونی به یکی از افراد این جمع آسیب بزنی (فرضی) کیو انتخاب می‌کنی؟","تا حالا کسی رو عمداً ناراحت کردی؟","بدترین دروغی که تا حالا گفتی چیه؟","اگر مجبور شی بین دو نفر از این جمع یکی رو انتخاب کنی که نجات پیدا کنه کیو انتخاب می‌کنی؟","تا حالا چیزی رو که مال بقیه بوده برای خودت برداشتی؟","کدوم فرد از این جمع رو بیشتر از همه نمی‌تونی تحمل کنی؟","تا حالا به خاطر پول یا منفعت به کسی دروغ گفتی؟","اگر بتونی یه راز خیلی بد از یکی از افراد این جمع فاش کنی می‌کنی؟","تا حالا کسی رو تهدید کردی؟","بدترین کاری که تو عصبانیت کردی چیه؟","اگر بتونی یکی از افراد این جمع رو به جای دیگه‌ای تبعید کنی کیو انتخاب می‌کنی؟","تا حالا به کسی حسادت کردی تا حدی که براش بدبختی بخوای؟","کدوم رازتو حاضر نیستی حتی به نزدیک‌ترین فردت بگی؟","تا حالا برای انتقام از کسی برنامه‌ریزی کردی؟","اگر مجبور شی یکی از افراد این جمع رو لو بدی کیو انتخاب می‌کنی؟","تا حالا چیزی گفتی که بعداً باعث پشیمونی شدیدت بشه؟","بدترین فکری که تا حالا در مورد خودت داشتی چیه؟","اگر بتونی یه نفر رو از این جمع برای همیشه نبینی کیو انتخاب می‌کنی؟","تا حالا شده عمداً باعث بشی کسی شکست بخوره؟","اگر بتونی یکی از رازهای کثیف این جمع رو بدونی کدوم رو بیشتر دلت می‌خواد بدونی؟","تا حالا شده به کسی تهمت بزنی؟","بیشترین پشیمانی که از یه رابطه داشتی چی بوده؟","اگر بتونی یکی از افراد این جمع رو مجبور کنی حقیقتی رو بگه کیو انتخاب می‌کنی؟","تا حالا شده حس کنی که یکی از دوستات ازت سوءاستفاده می‌کنه؟","کدوم کارو کردی که اگر بقیه بدونن خیلی ازت بدشون میاد؟","تا حالا شده برای اینکه خودتو بهتر نشون بدی دروغ بزرگ بگی؟","اگر بتونی یکی از افراد این جمع رو از یه موقعیت مهم محروم کنی کیو انتخاب می‌کنی؟","تا حالا شده کسی رو به خاطر منافع خودت قربانی کنی؟","بیشترین حسادتی که تا حالا تجربه کردی نسبت به کی بوده؟","اگر بتونی یه راز خیلی شخصی از یکی از افراد این جمع رو فاش کنی، می‌کنی؟","تا حالا شده عمداً کسی رو تو موقعیت ناجور بذاری؟","کدوم فکر تاریک رو تا حالا در مورد یکی از افراد این جمع داشتی؟","اگر بتونی یکی از افراد این جمع رو برای همیشه از دایره دوستیت حذف کنی کیو انتخاب می‌کنی؟"],
+"+18":["تا حالا با کسی که تو این جمع هست فانتزی داشتی؟","آخرین باری که خودارضایی کردی کی بود؟","کدوم قسمت بدن یکی از افراد این جمع برات جذابه؟","تا حالا به کسی پیام سکسی فرستادی که بعدش پشیمون شی؟","اگر مجبور شی با یکی از افراد این جمع رابطه داشته باشی کیو انتخاب می‌کنی؟","تا حالا تو مکان عمومی تحریک شدی؟ کجا؟","بدترین یا خجالت‌آورترین تجربه‌ات تو رابطه چی بوده؟","تا حالا با کسی که متأهل بوده درگیر شدی؟","کدوم حرکت سکسی رو دوست داری ولی خجالت می‌کشی بگی؟","تا حالا به کسی خیانت جنسی کردی؟","تا حالا موقع رابطه به شخص دیگه‌ای فکر کردی؟","کثیف‌ترین فانتزی‌ای که تا حالا داشتی چیه؟","تا حالا با کسی فقط برای ارضا شدن رابطه داشتی؟","اگر بتونی با یکی از افراد این جمع یه شب تنها باشی چیکار می‌کنی؟","تا حالا ویدیو یا عکس خصوصی از خودت فرستادی؟","کدوم قسمت بدنت بیشتر از همه برات حساسه؟","تا حالا تو رابطه نقش بازی کردی؟ چه نقشی؟","اگر مجبور شی یکی از افراد این جمع رو ببوسی کیو انتخاب می‌کنی؟","تا حالا به خاطر ظاهر کسی تحریک شدی که نباید؟","بدترین جای ممکنی که تا حالا رابطه داشتی کجا بوده؟","تا حالا با بیش از یک نفر همزمان درگیر بودی؟","کدوم کلمه یا حرف سکسی رو دوست داری بشنوی؟","تا حالا موقع خودارضایی به یکی از افراد این جمع فکر کردی؟","اگر بتونی یه فانتزی ممنوعه رو تجربه کنی چی می‌خوای باشه؟","تا حالا بعد از رابطه پشیمون شدی؟ چرا؟","کدوم لباس یا ظاهر یکی از افراد این جمع برات جذاب‌تره؟","تا حالا تو مکان عمومی خودارضایی کردی یا نزدیکش شدی؟","اگر بتونی یکی از افراد این جمع رو برهنه ببینی کیو انتخاب می‌کنی؟","تا حالا به کسی پیشنهاد رابطه دادی که رد بشی؟","کثیف‌ترین چیزی که تا حالا تو رابطه گفتی یا شنیدی چیه؟","تا حالا شده با کسی رابطه داشته باشی فقط به خاطر اینکه حوصلت سر رفته بود؟","کدوم فانتزی رو دوست داری با یکی از افراد این جمع تجربه کنی؟","تا حالا شده موقع رابطه اسم شخص دیگه‌ای رو صدا بزنی؟","اگر بتونی یکی از افراد این جمع رو برای یه شب داشته باشی کیو انتخاب می‌کنی؟","تا حالا شده به کسی که نباید فکر سکسی کرده باشی؟","بیشترین تعداد نفری که تو یه ماه باهاشون درگیر بودی چند تا بوده؟","تا حالا شده برای کسی عکس یا ویدیوی تحریک‌آمیز بفرستی؟","کدوم قسمت بدن یکی از افراد این جمع رو بیشتر دوست داری لمس کنی؟","تا حالا شده تو رابطه به جای دیگه‌ای فکر کنی؟","اگر بتونی یکی از قوانین سکسی‌ت رو زیر پا بذاری کدوم رو می‌شکنی؟"]
+};
+
+const dares = {
+"دوستانه":["یه دقیقه مثل مرغ راه برو و صدای مرغ دربیار","به یکی از بازیکن‌ها با جدی‌ترین حالت بگو «من عاشقتم»","۱۰ ثانیه روی یک پا وایسا","یه جوک تعریف کن که همه رو بخندونه","اسم یکی از بازیکن‌ها رو با صدای بچه صدا بزن","یه دقیقه فقط با ایما و اشاره حرف بزن","یه آهنگ رو با صدای بلند بخون","به یکی از بازیکن‌ها بگو که چی ازش خوشت میاد","یه دقیقه مثل ربات حرف بزن","به دیوار بگو «تو خیلی باحالی» با احساس","اسم خودت رو برعکس بگو","یه دقیقه دستاتو پشت سرت ببند و راه برو","به یکی از بازیکن‌ها یه تعریف اغراق‌آمیز بکن","۲۰ تا شنا برو","با صدای خیلی ناز حرف بزن ۳۰ ثانیه","یه دقیقه مثل پیرمرد راه برو","به یکی از بازیکن‌ها بگو کاش جای اون بودی","یه شعر بخون","۳۰ ثانیه بدون خنده به بقیه نگاه کن","اسم یکی از بازیکن‌ها رو با لحن خبری اعلام کن","یه دقیقه فقط با کلمه‌های تک‌هجایی حرف بزن","به یکی از بازیکن‌ها بگو امروز چقدر خوشگله","یه حرکت رقص مسخره انجام بده","با صدای بلند بگو من خوشحالم که اینجام","یه دقیقه مثل میمون رفتار کن","یه دقیقه با چشم بسته راه برو","به یکی از بازیکن‌ها بگو که بیشتر از همه ازش تعریف می‌کنی","۳۰ ثانیه مثل بچه حرف بزن","یه داستان کوتاه خنده‌دار تعریف کن","اسم همه بازیکن‌ها رو پشت سر هم با سرعت بگو"],
+"متوسط":["به یکی از بازیکن‌ها پیام عاشقانه اغراق‌آمیز بفرست","یه دقیقه مثل ربات حرف بزن","به دیوار بگو من احمقم با صدای بلند","یه دقیقه دستاتو روی سرت بذار و بچرخ","اسم کسی که دوستش داری رو با صدای بلند بگو","یه دقیقه مثل گربه میو میو کن","به یکی از بازیکن‌ها بگو چی از ظاهرش خوشت میاد","یه تعریف خیلی اغراق‌آمیز بکن","۳۰ ثانیه مثل بچه گریه کن","به یکی از بازیکن‌ها بگو تا حالا چه فکری در موردش کردی","یه دقیقه فقط با بینی حرف بزن","اسم کسی که ازش خوشت میاد رو با احساس بگو","به یکی از بازیکن‌ها بگو کاش باهاش رابطه داشتی","یه حرکت سکسی ملایم فقط با حرکت نشون بده","به یکی از بازیکن‌ها بگو بدنت کجا بیشتر حساسه","یه دقیقه مثل اینکه داری می‌بوسی صدا دربیار","به یکی از بازیکن‌ها بگو دوست داری باهاش چیکار کنی","اسم یکی از بازیکن‌ها رو با لحن عاشقانه صدا بزن","یه تعریف رکیک ولی بامزه بکن","به یکی از بازیکن‌ها بگو تا حالا در موردش فانتزی داشتی یا نه","۳۰ ثانیه مثل نوازش کردن عمل کن","به یکی از بازیکن‌ها بگو کدوم لباس روش بیشتر برات جذابه","یه فانتزی ملایم‌تو تعریف کن","به یکی از بازیکن‌ها بگو دوست داری کجا از بدنش رو لمس کنی","یه دقیقه مثل بغل کردن عمل کن","یه دقیقه با صدای خیلی بم حرف بزن","به یکی از بازیکن‌ها بگو که کاش الان تنها بودید","یه تعریف خیلی اغراق‌آمیز از صدای یکی از بازیکن‌ها بکن","۳۰ ثانیه مثل اینکه عاشق شدی رفتار کن","به یکی از بازیکن‌ها بگو که بیشتر از همه دوست داری باهاش وقت بگذرونی"],
+"خفن":["به یکی از بازیکن‌ها بگو من ازت متنفرم با جدی‌ترین حالت","یه دقیقه روی زمین دراز بکش و مثل مرده باش","به یکی از بازیکن‌ها صادقانه بگو چی ازش خوشت نمیاد","یه دقیقه فقط با بینی حرف بزن","اسم کسی که ازش بدت میاد رو با صدای بلند بگو","یه دقیقه مثل میمون رفتار کن","به یکی از بازیکن‌ها بگو تا حالا چه فکری در موردش کردی","به یکی از بازیکن‌ها بگو کاش هیچ‌وقت نمی‌شناختیش","یه تعریف خیلی تند و رکیک بکن","به یکی از بازیکن‌ها بگو بیشترین چیزی که ازش اذیت می‌شی چیه","یه دقیقه مثل دعوا کردن داد بزن","به یکی از بازیکن‌ها بگو تا حالا شده ازش بدت بیاد","اسم کسی که بیشتر از همه ازش خوشت نمیاد رو فریاد بزن","به یکی از بازیکن‌ها بگو حاضر نیستی باهاش دوست بمونی","یه راز بد در مورد خودت بگو","به یکی از بازیکن‌ها بگو کاش جاش با شخص دیگه‌ای بود","یه دقیقه مثل مسخره کردن رفتار کن","به یکی از بازیکن‌ها بگو بیشترین ضعفش چیه","اسم یکی از بازیکن‌ها رو با لحن توهین‌آمیز صدا بزن","به یکی از بازیکن‌ها بگو تا حالا شده براش بدبختی بخوای","یه حرکت خیلی مسخره و خجالت‌آور انجام بده","به یکی از بازیکن‌ها بگو کاش هیچ‌وقت باهاش آشنا نمی‌شدی","یه دقیقه مثل گریه کردن صدای هق‌هق دربیار","به یکی از بازیکن‌ها بگو بیشترین چیزی که از ظاهرش خوشت نمیاد چیه","یه تعریف خیلی تند بکن و بعد بگو شوخی بود","به یکی از بازیکن‌ها بگو که تا حالا شده ازش متنفر باشی","یه دقیقه مثل اینکه داری کسی رو تحقیر می‌کنی حرف بزن","به یکی از بازیکن‌ها بگو که کاش تو جمع نبود","۳۰ ثانیه فقط با نگاه عصبانی به یکی از بازیکن‌ها خیره شو","به یکی از بازیکن‌ها بگو که بیشتر از همه دوست نداری باهاش تنها باشی"],
+"+18":["به یکی از بازیکن‌ها بگو کدوم قسمت بدنش برات جذابه","یه حرکت سکسی رو فقط با حرکت نشون بده","به یکی از بازیکن‌ها بگو تا حالا در موردش فانتزی داشتی یا نه","یه دقیقه مثل بوسیدن صدا دربیار","به یکی از بازیکن‌ها بگو دوست داری باهاش چه کاری انجام بدی","یه تعریف خیلی رکیک از یکی از بازیکن‌ها بکن","به یکی از بازیکن‌ها بگو بدنت کجا بیشتر تحریک می‌شه","یه فانتزی سکسی‌تو تعریف کن","به یکی از بازیکن‌ها بگو دوست داری کجا از بدنش رو ببوسی","یه دقیقه مثل نوازش کردن عمل کن و صدا دربیار","به یکی از بازیکن‌ها بگو تا حالا شده بهش فکر کنی موقع خودارضایی","یه حرکت تحریک‌آمیز انجام بده","به یکی از بازیکن‌ها بگو کدوم لباس روش بیشتر برات سکسیه","یه کلمه خیلی رکیک رو با صدای بلند بگو","به یکی از بازیکن‌ها بگو دوست داری باهاش چه نقشی بازی کنی","یه دقیقه مثل رابطه داشتن صدا و حرکت دربیار","به یکی از بازیکن‌ها بگو بیشترین چیزی که از بدنش خوشت میاد چیه","یه فانتزی خیلی کثیف‌تو تعریف کن","به یکی از بازیکن‌ها بگو کاش الان باهاش تنها بودی","یه تعریف خیلی سکسی و رکیک بکن","به یکی از بازیکن‌ها بگو دوست داری چی بهش بگی موقع رابطه","یه دقیقه مثل بوسیدن و نوازش کردن عمل کن","به یکی از بازیکن‌ها بگو تا حالا شده بدنش رو تصور کنی","یه حرکت خیلی تحریک‌آمیز و خجالت‌آور انجام بده","به یکی از بازیکن‌ها بگو کاش می‌تونستی الان لمسش کنی","یه فانتزی ممنوعه رو با جزئیات تعریف کن","به یکی از بازیکن‌ها بگو بیشترین چیزی که دوست داری ازش ببینی چیه","یه دقیقه فقط با حرکات بدن یه صحنه سکسی نشون بده","به یکی از بازیکن‌ها بگو دوست داری باهاش کجا باشی و چیکار کنی","یه تعریف خیلی کثیف و رکیک بگو و بعد بخند","به یکی از بازیکن‌ها بگو که تا حالا شده بهش تحریک بشی","یه دقیقه مثل اینکه داری کسی رو می‌بوسی و بدنش رو نوازش می‌کنی عمل کن","به یکی از بازیکن‌ها بگو که کدوم پوزیشن رو دوست داری باهاش امتحان کنی","۳۰ ثانیه فقط با چشم و حالت صورت یه حس سکسی رو منتقل کن","به یکی از بازیکن‌ها بگو که بیشترین فانتزی‌ای که در موردش داشتی چی بوده"]
+};
+
+let gi=0;const BP='M22 6h16v8h-2v34c0 12 14 18 14 36v92c0 6-4 12-12 12H22c-8 0-12-6-12-12V84c0-18 14-24 14-36V14h-2z',PEN=[196,220,262,294,330,392,440,523];
+function bawk(f0,d,v,vib=1,dl=0){if(!sndOn)return;try{const c=ac(),t=c.currentTime+dl,o=c.createOscillator(),l=c.createOscillator(),lg=c.createGain(),g=c.createGain(),fl=c.createBiquadFilter();o.type='sawtooth';o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f0*1.9,t+d*.35);o.frequency.exponentialRampToValueAtTime(f0*1.15,t+d);l.frequency.value=28;lg.gain.value=f0*.07*vib;l.connect(lg);lg.connect(o.frequency);fl.type='bandpass';fl.frequency.value=1400;fl.Q.value=1.6;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(fl);fl.connect(g);g.connect(c.destination);o.start(t);l.start(t);o.stop(t+d);l.stop(t+d)}catch(e){}}
+const SK={
+champ:{n:'🍾 شامپاین',fx:{c:['#fff','#fef3c7','#fde68a','#f9fafb']},
+ svg:`<svg viewBox='0 0 60 200'><defs><linearGradient id='gl' x1='0' x2='1'><stop offset='0' stop-color='#052e16'/><stop offset='.3' stop-color='#15803d'/><stop offset='.55' stop-color='#166534'/><stop offset='1' stop-color='#022c22'/></linearGradient><linearGradient id='lq' x1='0' x2='1'><stop offset='0' stop-color='#b45309'/><stop offset='.45' stop-color='#fcd34d'/><stop offset='1' stop-color='#92400e'/></linearGradient><linearGradient id='fo' x1='0' x2='1'><stop offset='0' stop-color='#a16207'/><stop offset='.4' stop-color='#fde68a'/><stop offset='.7' stop-color='#eab308'/><stop offset='1' stop-color='#854d0e'/></linearGradient><clipPath id='cp'><path d='${BP}'/></clipPath></defs><path d='${BP}' fill='url(#gl)'/><g clip-path='url(#cp)'><rect id='liq' x='-40' y='100' width='140' height='140' fill='url(#lq)' opacity='.8'/><rect x='-40' y='99' width='140' height='3' fill='#fff' opacity='.5'/></g><path d='${BP}' fill='none' stroke='#bbf7d0' stroke-opacity='.55' stroke-width='.8'/><path d='M15 96c-1 30-1 60 0 84' stroke='#fff' stroke-width='3' stroke-linecap='round' opacity='.35' fill='none'/><path d='M46 100v70' stroke='#fff' stroke-width='1.2' opacity='.18'/><path d='M14 190q16 8 32 0' stroke='#000' stroke-opacity='.3' fill='none'/><rect x='12' y='120' width='36' height='40' rx='4' fill='#fef3c7' stroke='#b45309'/><ellipse cx='30' cy='140' rx='11' ry='14' fill='#7f1d1d'/><path d='M30 130l2.5 7 7.5.5-6 4.5 2 7-6-4-6 4 2-7-6-4.5 7.5-.5z' fill='#fde68a'/><path d='M21 2h18l2 10v24l5 8c-7 4-25 4-32 0l5-8V12z' fill='url(#fo)' stroke='#854d0e' stroke-width='.6'/><ellipse cx='30' cy='3' rx='10' ry='3' fill='url(#fo)' stroke='#854d0e' stroke-width='.5'/><path d='M24 8l12 28M36 8l-12 28M22 40h16' stroke='#713f12' stroke-width='.8' fill='none'/><path d='M26 6v-4' stroke='#fff' stroke-width='1.4' opacity='.6'/></svg>`,
+ tick:p=>{tone(1200+p*900,.04,'triangle',.09);tone(2600,.03,'sine',.03)},start:()=>noise(1,400,3500,.15),
+ erupt:()=>{tone(220,.12,'sine',.28,50);noise(.15,3000,600,.25);noise(1.1,5000,8000,.12)},
+ end:()=>[523,659,784,1047].forEach((f,i)=>tone(f,.45,'triangle',.11,null,i*.09))},
+chicken:{n:'🐓 مرغ جیغ جیغو',fx:{c:['#fde047','#facc15','#fff'],ch:['🪶']},
+ svg:`<svg viewBox='0 0 60 200'><defs><radialGradient id='ck' cx='.35' cy='.3' r='.9'><stop offset='0' stop-color='#fff59d'/><stop offset='.5' stop-color='#fde047'/><stop offset='1' stop-color='#ca8a04'/></radialGradient><linearGradient id='bw' x1='0' x2='1'><stop offset='0' stop-color='#7f1d1d'/><stop offset='.5' stop-color='#ef4444'/><stop offset='1' stop-color='#7f1d1d'/></linearGradient></defs><path d='M17 160h26v4H17z' fill='none'/><rect x='21' y='150' width='6.5' height='36' rx='3' fill='url(#ck)' stroke='#a16207' stroke-width='.5'/><rect x='32.5' y='150' width='6.5' height='36' rx='3' fill='url(#ck)' stroke='#a16207' stroke-width='.5'/><path d='M17 186h12l3 5-4-1 2 7-5-4-2 6-2-6-5 4 2-7-4 1z' fill='#7c4a21'/><path d='M31 186h12l3 5-4-1 2 7-5-4-2 6-2-6-5 4 2-7-4 1z' fill='#7c4a21'/><path d='M16 92q-9 24-4 48q4 14 18 14q14 0 18-14q5-24-4-48z' fill='url(#ck)' stroke='#a16207' stroke-width='.7'/><ellipse cx='25' cy='118' rx='5' ry='15' fill='#fff' opacity='.28'/><ellipse cx='12' cy='112' rx='5.5' ry='15' fill='url(#ck)' stroke='#a16207' stroke-width='.6'/><ellipse cx='48' cy='112' rx='5.5' ry='15' fill='url(#ck)' stroke='#a16207' stroke-width='.6'/><path d='M10 108q3 2 5 0M10 114q3 2 5 0M45 108q3 2 5 0M45 114q3 2 5 0' stroke='#a16207' stroke-width='.5' fill='none'/><path d='M23 42h14l1 44H22z' fill='url(#ck)' stroke='#a16207' stroke-width='.6'/><path d='M23 55h14M23 66h14M23 76h14' stroke='#a16207' stroke-width='.4' opacity='.5'/><path d='M20 82q10 5 20 0v4q-10 5-20 0z' fill='#dc2626'/><path d='M30 88l-14-7v14zM30 88l14-7v14z' fill='url(#bw)' stroke='#7f1d1d' stroke-width='.6'/><rect x='26' y='84' width='8' height='8' rx='2' fill='#b91c1c'/><ellipse cx='17' cy='43' rx='4' ry='5.5' fill='#dc2626'/><ellipse cx='43' cy='43' rx='4' ry='5.5' fill='#dc2626'/><path d='M25 12q-2-8 2-10q2 4 3 0q1 4 3 0q4 2 2 10z' fill='#dc2626'/><ellipse cx='30' cy='26' rx='14' ry='18' fill='url(#ck)' stroke='#a16207' stroke-width='.8'/><ellipse cx='23.5' cy='18' rx='5' ry='5.6' fill='#fff' stroke='#713f12' stroke-width='.7'/><ellipse cx='36.5' cy='18' rx='5' ry='5.6' fill='#fff' stroke='#713f12' stroke-width='.7'/><circle cx='24.5' cy='18.5' r='2.4' fill='#111'/><circle cx='35.5' cy='18.5' r='2.4' fill='#111'/><circle cx='25.2' cy='17.6' r='.8' fill='#fff'/><circle cx='36.2' cy='17.6' r='.8' fill='#fff'/><path d='M18 11q5-3 9 0M33 11q5-3 9 0' stroke='#713f12' fill='none' stroke-width='.9'/><path d='M21 26q9-4 18 0v12q0 7-9 7t-9-7z' fill='#fde68a' stroke='#dc2626' stroke-width='3' stroke-linejoin='round'/><ellipse cx='30' cy='37' rx='5' ry='4.5' fill='#9f1239' opacity='.75'/></svg>`,
+ tick:p=>bawk(520+p*200,.1,.09,.4),start:()=>bawk(600,.35,.12),
+ erupt:()=>{bawk(650,.75,.18,1.5);bawk(950,.55,.1,1.2,.1);noise(.3,1500,3000,.06)},
+ end:()=>{bawk(700,.25,.1);bawk(800,.25,.1,1,.2);bawk(950,.4,.12,1.4,.4)}},
+rocket:{n:'🚀 موشک',fx:{c:['#fb923c','#fbbf24','#e5e7eb'],ch:['🔥','💨']},
+ svg:`<svg viewBox='0 0 60 200'><defs><linearGradient id='rb' x1='0' x2='1'><stop offset='0' stop-color='#64748b'/><stop offset='.4' stop-color='#f8fafc'/><stop offset='.7' stop-color='#cbd5e1'/><stop offset='1' stop-color='#475569'/></linearGradient><linearGradient id='rn' x1='0' x2='1'><stop offset='0' stop-color='#7f1d1d'/><stop offset='.4' stop-color='#f87171'/><stop offset='1' stop-color='#991b1b'/></linearGradient><radialGradient id='rw' cx='.35' cy='.3'><stop offset='0' stop-color='#e0f2fe'/><stop offset='.5' stop-color='#38bdf8'/><stop offset='1' stop-color='#0c4a6e'/></radialGradient></defs><path d='M21 150q9 50 18 0q-9 10-18 0z' fill='#f97316'/><path d='M24 150q6 32 12 0q-6 8-12 0z' fill='#fbbf24'/><path d='M27 150q3 16 6 0z' fill='#fff7ed'/><path d='M16 100l-15 42q0 4 5 3l10-8zM44 100l15 42q0 4-5 3l-10-8z' fill='url(#rn)' stroke='#7f1d1d' stroke-width='.5'/><path d='M22 140h16l3 10H19z' fill='#334155'/><rect x='16' y='44' width='28' height='96' rx='3' fill='url(#rb)' stroke='#64748b' stroke-width='.6'/><rect x='16' y='104' width='28' height='9' fill='#2563eb'/><rect x='16' y='120' width='28' height='4' fill='#ef4444'/><path d='M30 0C40 12 44 26 44 44H16C16 26 20 12 30 0z' fill='url(#rn)' stroke='#7f1d1d' stroke-width='.5'/><circle cx='30' cy='72' r='10.5' fill='#475569'/><circle cx='30' cy='72' r='8' fill='url(#rw)'/><path d='M25.5 68q3-3.5 7-2' stroke='#fff' stroke-width='1.4' fill='none' opacity='.85'/><path d='M20 50v50' stroke='#fff' stroke-width='1.6' opacity='.5'/></svg>`,
+ tick:p=>tone(150+p*100,.05,'sawtooth',.06),start:()=>noise(1.4,150,1200,.25),
+ erupt:()=>{noise(1.2,1500,200,.3);tone(80,.8,'sawtooth',.12,40)},end:()=>tone(300,.5,'sawtooth',.1,1200)},
+sword:{n:'🗡️ شمشیر',fx:{c:['#fde047','#fff','#fbbf24']},
+ svg:`<svg viewBox='0 0 60 200'><defs><linearGradient id='sb' x1='0' x2='1'><stop offset='0' stop-color='#94a3b8'/><stop offset='.45' stop-color='#f8fafc'/><stop offset='.55' stop-color='#cbd5e1'/><stop offset='1' stop-color='#64748b'/></linearGradient><linearGradient id='sg' x1='0' x2='1'><stop offset='0' stop-color='#92400e'/><stop offset='.4' stop-color='#fde68a'/><stop offset='1' stop-color='#a16207'/></linearGradient></defs><path d='M30 0l8.5 16V122H21.5V16z' fill='url(#sb)' stroke='#64748b' stroke-width='.6'/><rect x='28.8' y='18' width='2.4' height='96' rx='1.2' fill='#64748b' opacity='.55'/><path d='M23 18v100' stroke='#fff' stroke-width='.8' opacity='.8'/><rect x='25.5' y='129' width='9' height='42' rx='2' fill='#7c2d12'/><path d='M25.5 134l9 5M25.5 142l9 5M25.5 150l9 5M25.5 158l9 5' stroke='#431407' stroke-width='1.2'/><path d='M5 123q4-9 25-6q21-3 25 6l-3 8q-22-5-44 0z' fill='url(#sg)' stroke='#92400e' stroke-width='.8'/><circle cx='9' cy='125' r='2.4' fill='#ef4444'/><circle cx='51' cy='125' r='2.4' fill='#ef4444'/><circle cx='30' cy='124' r='3.6' fill='#38bdf8' stroke='#92400e'/><circle cx='30' cy='178' r='9' fill='url(#sg)' stroke='#92400e'/><circle cx='30' cy='178' r='4' fill='#ef4444'/><circle cx='28.8' cy='176.8' r='1.3' fill='#fff' opacity='.8'/></svg>`,
+ tick:p=>{tone(2600+p*1200,.05,'triangle',.07);tone(800,.03,'square',.03)},start:()=>noise(.35,3000,7000,.18),
+ erupt:()=>{tone(1800,.5,'square',.07);tone(2700,.6,'triangle',.08);noise(.2,6000,2000,.15)},end:()=>{tone(1500,.6,'square',.07);tone(2250,.7,'triangle',.08)}},
+guitar:{n:'🎸 گیتار',fx:{c:['#a78bfa','#f472b6','#60a5fa'],ch:['🎵','🎶','♪']},
+ svg:`<svg viewBox='0 0 60 200'><defs><radialGradient id='gw' cx='.5' cy='.45' r='.65'><stop offset='0' stop-color='#fcd34d'/><stop offset='.55' stop-color='#d97706'/><stop offset='1' stop-color='#78350f'/></radialGradient></defs><path d='M23 0h14l1 8-1 20H23l-1-20z' fill='#44403c'/><circle cx='20.5' cy='5' r='2' fill='#fbbf24'/><circle cx='20.5' cy='13' r='2' fill='#fbbf24'/><circle cx='20.5' cy='21' r='2' fill='#fbbf24'/><circle cx='39.5' cy='5' r='2' fill='#fbbf24'/><circle cx='39.5' cy='13' r='2' fill='#fbbf24'/><circle cx='39.5' cy='21' r='2' fill='#fbbf24'/><rect x='25' y='28' width='10' height='80' fill='#78350f'/><path d='M25 44h10M25 60h10M25 76h10M25 92h10' stroke='#fde68a' stroke-width='.8'/><path d='M30 98c-12 0-17 8-15 17c1 6-6 8-8 16c-4 12-1 26 8 33c7 6 14 7 15 7c1 0 8-1 15-7c9-7 12-21 8-33c-2-8-9-10-8-16c2-9-3-17-15-17z' fill='url(#gw)' stroke='#451a03' stroke-width='1'/><path d='M36 128q8 4 8 14-2 8-8 6z' fill='#1c1917' opacity='.8'/><circle cx='30' cy='134' r='7.5' fill='#0c0a09'/><circle cx='30' cy='134' r='8.8' fill='none' stroke='#fde68a' stroke-width='1'/><rect x='22' y='156' width='16' height='3.5' rx='1.5' fill='#3b1d08'/><path d='M27.2 28V157M28.6 28V157M30 28V157M31.4 28V157M32.8 28V157' stroke='#e5e7eb' stroke-width='.35'/><ellipse cx='21' cy='125' rx='3' ry='14' fill='#fff' opacity='.25' transform='rotate(8 21 125)'/></svg>`,
+ tick:p=>tone(PEN[gi++%8]*(p>.6?2:1),.3,'triangle',.12),start:()=>[196,262,330,392].forEach((f,i)=>tone(f,.4,'triangle',.1,null,i*.04)),
+ erupt:()=>[165,220,262,330,392].forEach((f,i)=>tone(f,.9,'sawtooth',.06,null,i*.03)),end:()=>[262,330,392,523].forEach((f,i)=>tone(f,.8,'triangle',.1,null,i*.06))},
+baguette:{n:'🥖 نان باگت',fx:{c:['#d97706','#fbbf24','#fde68a'],ch:['🥖']},
+ svg:`<svg viewBox='0 0 60 200'><defs><linearGradient id='bg1' x1='0' x2='1'><stop offset='0' stop-color='#92400e'/><stop offset='.35' stop-color='#fbbf24'/><stop offset='.7' stop-color='#d97706'/><stop offset='1' stop-color='#78350f'/></linearGradient></defs><rect x='13' y='2' width='34' height='196' rx='17' fill='url(#bg1)' stroke='#78350f'/><path id='sl' d='M18 30q12-8 24-6l-1 7q-11-2-22 5z' fill='#fde68a' stroke='#92400e' stroke-width='.8'/><use href='#sl' y='28'/><use href='#sl' y='56'/><use href='#sl' y='84'/><use href='#sl' y='112'/><use href='#sl' y='140'/><path d='M19 20v160' stroke='#fff' stroke-width='2' opacity='.25' stroke-linecap='round'/><circle cx='26' cy='20' r='.9' fill='#fff' opacity='.6'/><circle cx='38' cy='88' r='.9' fill='#fff' opacity='.6'/><circle cx='24' cy='150' r='.9' fill='#fff' opacity='.6'/><circle cx='36' cy='176' r='.9' fill='#fff' opacity='.6'/></svg>`,
+ tick:p=>tone(150,.05,'square',.09,60),start:()=>noise(.5,500,1500,.1),
+ erupt:()=>{noise(.15,4000,1500,.25);tone(100,.15,'square',.1,50)},end:()=>[330,262,196].forEach((f,i)=>tone(f,.2,'triangle',.1,null,i*.1))}
+};
+function rugSvg(p){
+ const pt={
+  guls:`<path d='M12 2l8 5v10l-8 5-8-5V7z' fill='none' stroke='${p.a}' stroke-width='1.4'/><circle cx='12' cy='12' r='2.6' fill='${p.c}'/>`,
+  diam:`<path d='M12 0l12 12-12 12L0 12z' fill='none' stroke='${p.a}' stroke-width='1.3'/><path d='M12 7l5 5-5 5-5-5z' fill='${p.c}'/>`,
+  stars:`<path d='M12 1l2.6 7.4L22 12l-7.4 2.6L12 23l-2.6-8.4L2 12l7.4-3.6z' fill='${p.c}' stroke='${p.a}' stroke-width='.8'/>`,
+  zig:`<path d='M0 16l6-9 6 9 6-9 6 9' fill='none' stroke='${p.a}' stroke-width='2'/><circle cx='12' cy='3' r='1.6' fill='${p.c}'/>`,
+  dots:`<circle cx='12' cy='12' r='5' fill='none' stroke='${p.a}' stroke-width='1.5'/><circle cx='12' cy='12' r='2' fill='${p.c}'/>`,
+  check:`<rect width='12' height='12' fill='${p.c}' opacity='.5'/><rect x='12' y='12' width='12' height='12' fill='${p.a}' opacity='.5'/>`}[p.m];
+ return `<svg viewBox='0 0 100 100' preserveAspectRatio='none'><defs><pattern id='pt' width='11' height='11' patternUnits='userSpaceOnUse' viewBox='0 0 24 24'>${pt}</pattern><pattern id='fr' width='2.4' height='5' patternUnits='userSpaceOnUse'><rect x='.6' width='1.1' height='5' fill='#eadfc3'/></pattern><radialGradient id='sh'><stop offset='.55' stop-color='#000' stop-opacity='0'/><stop offset='1' stop-color='#000' stop-opacity='.45'/></radialGradient></defs><rect width='100' height='5' fill='url(#fr)'/><rect y='95' width='100' height='5' fill='url(#fr)'/><rect y='5' width='100' height='90' fill='${p.b}'/><rect x='3' y='8' width='94' height='84' fill='none' stroke='${p.a}' stroke-width='1.2' stroke-dasharray='3 1.6'/><rect x='7' y='12' width='86' height='76' fill='${p.f}' stroke='${p.a}' stroke-width='1'/><rect x='7' y='12' width='86' height='76' fill='url(#pt)' opacity='.6'/><path d='M7 12h16a16 16 0 0 1-16 16zM93 12H77a16 16 0 0 0 16 16zM7 88h16a16 16 0 0 0-16-16zM93 88H77a16 16 0 0 1 16-16z' fill='${p.b}' stroke='${p.a}' stroke-width='.8'/><g transform='translate(50 50)'><path d='M0-36L30 0 0 36-30 0z' fill='${p.b}' stroke='${p.a}' stroke-width='1.6'/><path d='M0-27L22 0 0 27-22 0z' fill='${p.f}' stroke='${p.c}' stroke-width='1'/><circle r='13' fill='${p.b}' stroke='${p.a}' stroke-width='1.2'/><path d='M0-10l3 7 7 3-7 3-3 7-3-7-7-3 7-3z' fill='${p.c}'/></g><rect y='5' width='100' height='90' fill='url(#sh)'/></svg>`}
+const RG={none:{n:'🚫 بدون قالی'},
+r1:{n:'🔴 ترکمن',b:'#7f1d1d',f:'#991b1b',a:'#fbbf24',c:'#1c1917',m:'guls'},
+r2:{n:'🔵 کاشان',b:'#1e3a8a',f:'#1d4ed8',a:'#fef3c7',c:'#facc15',m:'diam'},
+r3:{n:'🟢 زمردی',b:'#14532d',f:'#166534',a:'#fde047',c:'#f8fafc',m:'stars'},
+r4:{n:'🟣 نئونی',b:'#2e1065',f:'#4c1d95',a:'#22d3ee',c:'#f0abfc',m:'diam'},
+r5:{n:'⬛ مراکشی',b:'#292524',f:'#44403c',a:'#f59e0b',c:'#e7e5e4',m:'stars'},
+r6:{n:'🟠 مسی',b:'#78350f',f:'#9a3412',a:'#fde68a',c:'#fb923c',m:'zig'},
+r7:{n:'🩵 فیروزه‌ای',b:'#134e4a',f:'#0f766e',a:'#99f6e4',c:'#fef08a',m:'dots'},
+r8:{n:'👑 سلطنتی',b:'#3b0764',f:'#701a75',a:'#fbbf24',c:'#fde68a',m:'guls'},
+r9:{n:'🎲 شطرنجی',b:'#111827',f:'#1f2937',a:'#f472b6',c:'#38bdf8',m:'check'}};
+let skin='champ',rug='none',spins=1,players=[],mode='normal',level='دوستانه',asker=null,answerer=null,spin=false,rot=0,turn=0,sndOn=true,AC=null;
+const $=id=>document.getElementById(id);
+/* ---------- Audio ---------- */
+function ac(){if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC}
+function tone(f,d,type='sine',v=.12,to=null,delay=0){if(!sndOn)return;try{const c=ac(),o=c.createOscillator(),g=c.createGain(),t=c.currentTime+delay;o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d)}catch(e){}}
+function noise(d,f1,f2,v=.18){if(!sndOn)return;try{const c=ac(),n=c.sampleRate*d,b=c.createBuffer(1,n,c.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=Math.random()*2-1;const s=c.createBufferSource();s.buffer=b;const fl=c.createBiquadFilter();fl.type='bandpass';fl.Q.value=1.4;fl.frequency.setValueAtTime(f1,c.currentTime);fl.frequency.exponentialRampToValueAtTime(f2,c.currentTime+d);const g=c.createGain();g.gain.setValueAtTime(v,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+d);s.connect(fl);fl.connect(g);g.connect(c.destination);s.start()}catch(e){}}
+const tick=p=>SK[skin].tick(p);
+const win=()=>SK[skin].end();
+function toggleSnd(){sndOn=!sndOn;$('snd').textContent=sndOn?'🔊':'🔇'}
+/* ---------- Setup ---------- */
+function addP(n=''){const r=document.createElement('div');r.className='prow';r.innerHTML='<input placeholder="اسم بازیکن" maxlength="14"><button class="x" onclick="this.parentElement.remove()">×</button>';r.firstChild.value=n;$('plist').appendChild(r)}
+
+function bind(id,fn){$(id).onclick=e=>{const o=e.target.closest('.opt');if(!o)return;$(id).querySelectorAll('.opt').forEach(x=>x.classList.remove('on'));o.classList.add('on');fn(o.dataset.v);tone(700,.06,'triangle')}}
+const pop=(id,o,cur,fn)=>{$(id).innerHTML=Object.keys(o).map(k=>`<div class='opt${k===cur?' on':''}' data-v='${k}'>${o[k].n}</div>`).join('');bind(id,fn)};pop('skins',SK,skin,k=>setSkin(k));pop('rugs',RG,rug,k=>setRug(k));
+bind('modes',v=>{mode=v;$('lvcard').style.display=v==='only'?'none':'block';['spcard'].forEach(i=>$(i).style.display=v==='normal'?'none':'block')});bind('levels',v=>level=v);bind('spins',v=>spins=+v);
+const AN=['🦁','🐯','🦊','🐼','🐸','🐙','🦄','🐲','🐵','🐧','🦉','🐺','🐨','🦋','🐬','🦖'];const hue=i=>`linear-gradient(135deg,hsl(${(i*67+300)%360} 80% 55%),hsl(${(i*67+340)%360} 80% 40%))`;
+function start(){
+  players=[...document.querySelectorAll('#plist input')].map(i=>i.value.trim()).filter(Boolean);
+  if(players.length<2){alert('حداقل ۲ بازیکن لازمه');return}
+  ac();win();$('setup').style.display='none';$('game').style.display='flex';
+  const b=mode!=='normal';$('bottle').style.display=b?'':'none';$('skp').style.display=b?'block':'none';$('panel').style.display='none';setSkin(skin);setRug(rug);
+  $('flipw').style.display=mode==='only'?'none':'block';
+  place();
+  const bt=$('btns');bt.innerHTML='';
+  if(b)bt.innerHTML+='<button class="btn spin" id="sb" onclick="doSpin()">🍾 بچرخون</button>';
+  if(mode!=='only')bt.innerHTML+='<button class="btn tr" onclick="pick(\'t\')">🔵 حقیقت</button><button class="btn dr" onclick="pick(\'d\')">🔴 جرات</button>';
+  asker=answerer=null;rot=0;turn=0;lastH=lastT=-1;cntH=[];cntT=[];picked=false;if(mode==='normal')$('btns').insertAdjacentHTML('beforeend',"<button class='btn nx' id='nxb' style='display:none' onclick='nextTurn()'>✅ جواب داد، نفر بعدی</button>");hl();$('bottle').style.transform='rotate(0deg)';$('qc').className='qc';
+  $('status').innerHTML=mode==='normal'?`نوبت <b class="q">${esc(players[0])}</b> ـه — حقیقت یا جرات؟`:'بطری رو بچرخون 🍾';
+}
+function esc(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML}
+function place(){
+  const st=$('stage');st.querySelectorAll('.pl').forEach(e=>e.remove());
+  players.forEach((n,i)=>{const a=i/players.length*2*Math.PI,el=document.createElement('div');el.className='pl';el.dataset.i=i;
+    el.style.left=50+38*Math.sin(a)+'%';el.style.top=50-38*Math.cos(a)+'%';
+    el.innerHTML=`<div class="av" style="border-color:hsl(${(i*67+320)%360} 85% 62%)"><i>${AN[i%AN.length]}</i></div><span style="border-color:hsl(${(i*67+320)%360} 85% 62%)">${esc(n)}</span>`;st.appendChild(el)});
+}
+function back(){$('game').style.display='none';$('setup').style.display='flex'}
+/* ---------- Spin (physics) ---------- */
+function idx(a){const s=360/players.length;return Math.round(((a%360)+360)%360/s)%players.length}
+let lastH=-1,lastT=-1,cntH=[],cntT=[];
+function pickPair(){
+  const n=players.length,seg=360/n;let c=[];
+  for(let h=0;h<n;h++){const ts=n%2?[(h+(n-1)/2)%n,(h+(n+1)/2)%n]:[(h+n/2)%n];
+    ts.forEach((t,o)=>{
+      if(h===lastH||(n>2&&h===lastT&&t===lastH))return;
+      c.push({h,t,o,w:1/(1+1.5*(cntH[h]||0)+(cntT[t]||0))})})}
+  if(!c.length)for(let h=0;h<n;h++)c.push({h,t:(h+Math.floor(n/2))%n,o:0,w:1});
+  let r=Math.random()*c.reduce((a,x)=>a+x.w,0),p=c[c.length-1];
+  for(const x of c){r-=x.w;if(r<=0){p=x;break}}
+  lastH=p.h;lastT=p.t;cntH[p.h]=(cntH[p.h]||0)+1;cntT[p.t]=(cntT[p.t]||0)+1;
+  p.d=n%2?(p.o?1:-1)*(.12+Math.random()*.25)*seg:(Math.random()*2-1)*.3*seg;
+  return p;
+}
+function doSpin(){
+  if(spin)return;spin=true;$('sb').disabled=true;ac();
+  if(spins===2){twoSpin();return}
+  document.querySelectorAll('.pl').forEach(e=>e.className='pl');$('bottle').classList.remove('glow');
+  $('qc').className='qc';$('status').textContent='در حال چرخش...';noise(1.2,300,3000,.2);
+  const seg=360/players.length,pk=pickPair(),s0=rot,base=((s0%360)+360)%360,
+    diff=((pk.h*seg+pk.d-base)%360+360)%360,total=(5+Math.floor(Math.random()*3))*360+diff,
+    dur=6500+Math.random()*1500,t0=performance.now(),b=$('bottle');
+  let lastK=Math.floor((rot+seg/2)/seg);
+  (function f(now){
+    const t=Math.min((now-t0)/dur,1);rot=s0+total*(1-Math.pow(1-t,4));
+    const k=Math.floor((rot+seg/2)/seg);if(k!==lastK){lastK=k;tick(Math.min((1-t)*1.2,1))}
+    b.style.transform=`rotate(${rot}deg)`;
+    if(t<1)requestAnimationFrame(f);else done();
+  })(t0);
+}
+function setSkin(k){skin=k;$('bottle').innerHTML=SK[k].svg;document.querySelectorAll('#skins .opt').forEach(o=>o.classList.toggle('on',o.dataset.v===k))}
+function setRug(k){rug=k;$('rug').className=k==='none'?'rug':'rug on';$('rug').innerHTML=k==='none'?'':rugSvg(RG[k]);document.querySelectorAll('#rugs .opt').forEach(o=>o.classList.toggle('on',o.dataset.v===k))}
+let picked=false;
+function setBtns(a){document.querySelectorAll('.btn.tr,.btn.dr').forEach(b=>b.style.display=a?'':'none');const n=$('nxb');if(n)n.style.display=a?'none':''}
+function nextTurn(){turn=(turn+1)%players.length;hl();picked=false;$('qc').className='qc';$('status').innerHTML=`نوبت <b class="q">${esc(players[turn])}</b> ـه — حقیقت یا جرات؟`;setBtns(true);tone(600,.08,'triangle')}
+function togglePanel(){const q=$('panel');q.style.display=q.style.display==='none'?'block':'none'}
+function hl(){if(mode==='normal')document.querySelectorAll('.pl').forEach(e=>{e.className='pl'+(+e.dataset.i===turn?' head':' dim')})}
+function nextSkin(){if(spin)return;const a=Object.keys(SK);setSkin(a[(a.indexOf(skin)+1)%a.length]);tone(700,.08,'triangle');SK[skin].start()}
+function nextRug(){if(spin)return;const a=Object.keys(RG);setRug(a[(a.indexOf(rug)+1)%a.length]);tone(500,.08,'triangle')}
+function erupt(){
+  const st=$('stage').getBoundingClientRect(),S=st.width,a=rot*Math.PI/180,ux=Math.sin(a),uy=-Math.cos(a),x=st.left+S/2+ux*S*.26,y=st.top+S/2+uy*S*.26,f=SK[skin].fx;
+  SK[skin].erupt();let n=0;
+  const id=setInterval(()=>{for(let i=0;i<7;i++){const s=(7+Math.random()*10)*(S/400),an=Math.atan2(uy,ux)+(Math.random()-.5)*.5,p={x,y,vx:Math.cos(an)*s,vy:Math.sin(an)*s,l:1,dl:.018,g:.16,d:.985,c:f.c[Math.random()*f.c.length|0],z:4};if(f.ch&&Math.random()<.5){p.ch=f.ch[Math.random()*f.ch.length|0];p.z=5+Math.random()*4}else p.r=2+Math.random()*4;ps.push(p)}kick();if(++n>12)clearInterval(id)},35);
+}
+let pr=0,pt=0,wasSlow=true,er=true,la=0,lv=0;
+function watch(now){
+  const dt=Math.min((now-pt)/1000,.05)||.016;pt=now;const w=(rot-pr)/dt;pr=rot;const aw=Math.abs(w);
+  if(spin){if(aw>150&&wasSlow){wasSlow=false;er=false;SK[skin].start()}else if(!er&&!wasSlow&&aw<10){er=true;erupt()}if(aw<2)wasSlow=true}
+  const l=$('liq');if(l){const tg=Math.max(-28,Math.min(28,-w*.02));lv+=(-70*(la-tg)-3.2*lv)*dt;la+=lv*dt;l.setAttribute('transform',`rotate(${la.toFixed(1)} 30 115)`)}
+  requestAnimationFrame(watch);
+}
+requestAnimationFrame(watch);
+function rollTo(h,d,cb){
+  const seg=360/players.length,s0=rot,base=((s0%360)+360)%360,
+    diff=((h*seg+d-base)%360+360)%360,total=(4+Math.floor(Math.random()*3))*360+diff,
+    dur=5200+Math.random()*1200,t0=performance.now(),b=$('bottle');
+  let lastK=Math.floor((rot+seg/2)/seg);noise(1,300,3000,.18);
+  (function f(now){
+    const t=Math.min((now-t0)/dur,1);rot=s0+total*(1-Math.pow(1-t,4));
+    const k=Math.floor((rot+seg/2)/seg);if(k!==lastK){lastK=k;tick(Math.min((1-t)*1.2,1))}
+    b.style.transform=`rotate(${rot}deg)`;
+    if(t<1)requestAnimationFrame(f);else cb();
+  })(t0);
+}
+function wpick(n,wf,ex){
+  let c=[];for(let i=0;i<n;i++)if(!ex.includes(i))c.push(i);
+  if(!c.length)for(let i=0;i<n;i++)c.push(i);
+  let r=Math.random()*c.reduce((s,i)=>s+wf(i),0);
+  for(const i of c){r-=wf(i);if(r<=0)return i}
+  return c[c.length-1];
+}
+function twoSpin(){
+  document.querySelectorAll('.pl').forEach(e=>e.className='pl');$('bottle').classList.remove('glow');$('qc').className='qc';
+  const n=players.length,seg=360/n,jit=()=>(Math.random()*2-1)*.3*seg,els=[...document.querySelectorAll('.pl')];
+  const a=wpick(n,i=>1/(1+(cntT[i]||0)),[lastT]);
+  const ex=[a];if(n>2){ex.push(lastH);if(a===lastH)ex.push(lastT)}
+  const b=wpick(n,i=>1/(1+1.5*(cntH[i]||0)),ex);
+  $('status').innerHTML='چرخش اول: انتخاب سوال‌کننده... 🍾';
+  rollTo(a,jit(),()=>{
+    els[a].classList.add('tail');win();
+    $('status').innerHTML=`🎤 <b class="a">${esc(players[a])}</b> سوال‌کننده شد`;
+    setTimeout(()=>{
+      $('status').innerHTML='چرخش دوم: انتخاب جواب‌دهنده... 🍾';
+      rollTo(b,jit(),()=>{
+        els.forEach((e,i)=>{if(i===b)e.classList.add('head');else if(i!==a)e.classList.add('dim')});
+        $('bottle').classList.add('glow');win();
+        const r=els[b].getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2);
+        asker=players[a];answerer=players[b];lastH=b;lastT=a;cntH[b]=(cntH[b]||0)+1;cntT[a]=(cntT[a]||0)+1;
+        $('status').innerHTML=`<b class="a">${esc(asker)}</b> از <b class="q">${esc(answerer)}</b> می‌پرسه 🎯`+(mode==='only'?'<br><small style="color:#9a99b8">سوالتون رو خودتون بپرسید ✨</small>':'');
+        spin=false;$('sb').disabled=false;
+      });
+    },1400);
+  });
+}
+function done(){
+  const h=idx(rot),t=idx(rot+180);answerer=players[h];asker=players[t];
+  document.querySelectorAll('.pl').forEach(e=>{const i=+e.dataset.i;e.classList.add(i===h?'head':i===t?'tail':'dim')});
+  $('bottle').classList.add('glow');win();
+  const r=document.querySelector('.pl.head').getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2);
+  $('status').innerHTML=`<b class="a">${esc(asker)}</b> از <b class="q">${esc(answerer)}</b> می‌پرسه 🎯`+(mode==='only'?'<br><small style="color:#9a99b8">سوالتون رو خودتون بپرسید ✨</small>':'');
+  spin=false;$('sb').disabled=false;
+}
+/* ---------- Questions ---------- */
+function pick(type){
+  if(spin||(mode==='normal'&&picked))return;
+  if(mode==='bottle'&&!answerer){$('status').textContent='اول بطری رو بچرخون! 🍾';tone(220,.2,'sawtooth',.08);return}
+  const list=(type==='t'?truths:dares)[level],q=list[Math.floor(Math.random()*list.length)],c=$('qc');
+  c.className='qc';void c.offsetWidth;
+  $('tag').textContent=type==='t'?'🔵 حقیقت':'🔴 جرات';$('qt').textContent=q;
+  c.className='qc show '+(type==='t'?'truth':'dare');
+  noise(.35,600,2500,.12);
+  type==='t'?[660,880].forEach((f,i)=>tone(f,.5,'sine',.12,null,i*.1)):(tone(160,.35,'sawtooth',.1,60),tone(330,.2,'square',.05,null,.05));
+  if(mode==='normal'){picked=true;$('status').innerHTML=`<b class="q">${esc(players[turn])}</b> باید جواب بده 🔥`;setBtns(false)}
+  else if(answerer)$('status').innerHTML=`<b class="q">${esc(answerer)}</b> باید جواب بده 🔥`;
+}
+/* ---------- Confetti ---------- */
+const cv=$('fx'),cx=cv.getContext('2d');let ps=[];
+function rs(){cv.width=innerWidth;cv.height=innerHeight}rs();addEventListener('resize',rs);
+function burst(x,y){for(let i=0;i<70;i++){const a=Math.random()*6.28,s=3+Math.random()*7;ps.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-3,l:1,c:`hsl(${Math.random()*360} 90% 62%)`,z:3+Math.random()*4})}kick()}
+let run=false;const SP={};
+function spr(ch){if(!SP[ch]){const c=document.createElement('canvas');c.width=c.height=48;const x=c.getContext('2d');x.font='34px serif';x.textAlign='center';x.textBaseline='middle';x.fillText(ch,24,26);SP[ch]=c}return SP[ch]}
+function kick(){if(run)return;run=true;(function L(){
+  cx.clearRect(0,0,cv.width,cv.height);ps=ps.filter(p=>p.l>0);
+  ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=p.g||.22;p.vx*=p.d||.99;p.vy*=p.d||1;p.l-=p.dl||.014;cx.globalAlpha=Math.max(p.l,0);
+    if(p.ch){const z=p.z*3.2;cx.drawImage(spr(p.ch),p.x-z/2,p.y-z/2,z,z)}else if(p.r){cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.3);cx.fill()}else{cx.fillStyle=p.c;cx.fillRect(p.x,p.y,p.z,p.z*1.6)}});
+  cx.globalAlpha=1;if(ps.length)requestAnimationFrame(L);else{run=false;cx.clearRect(0,0,cv.width,cv.height)}
+})()}
+function loop(){cx.clearRect(0,0,cv.width,cv.height);ps=ps.filter(p=>p.l>0);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.22;p.vx*=.99;p.l-=.014;cx.globalAlpha=Math.max(p.l,0);cx.fillStyle=p.c;cx.fillRect(p.x,p.y,p.z,p.z*1.6)});if(ps.length)requestAnimationFrame(loop);else cx.clearRect(0,0,cv.width,cv.height)}
+
+const VERSION='1.7';
+const CL=[
+{v:'1.7',t:['تم روشن: خطوط و کادرها پررنگ‌تر شدن و حالا واضح دیده می‌شن','پنجره‌ی تغییرات هر بار که بازی رو باز می‌کنی نشون داده می‌شه (آخرین ۳ نسخه) و دکمه‌ی «دیگه نشون نده» داره','غلط املایی لیست تغییرات درست شد','اسم بطری مرغ شد «مرغ جیغ جیغو»','لوگوی EDI به صفحه‌ی اول اضافه شد']},
+{v:'1.6',t:['تم روشن و تیره اضافه شد (دکمه‌ی گوشه‌ی پایین سمت چپ)','از این به بعد بعد از هر آپدیت، اولین باری که بازی رو باز کنی لیست تغییرات نشون داده می‌شه','با زدن روی شماره‌ی نسخه (پایین سمت راست) هم می‌تونی لیست تغییرات رو ببینی']},
+{v:'1.5',t:['ابعاد قالی و صفحه برای گوشی درست شد','پروفایل بازیکن‌ها دایره‌ای شد و تاج و میکروفون بالای سر دیده می‌شن','پنل «ظاهر» دیگه زیر قالی نمی‌ره']},
+{v:'1.4',t:['دایره‌ی سفید وسط بطری حذف شد','حالت عادی: انتخاب حقیقت یا جرات، جواب دادن، بعد نفر بعدی','پروفایل جدید با ایموجی حیوانات و اسم روی تابلو']},
+{v:'1.3',t:['۶ بطری با گرافیک جدید و صدای واقعی‌تر مرغ','۹ طرح قالی، قالی در حالت عادی هم','پنل «ظاهر» داخل بازی، رفع لگ افکت‌ها']},
+{v:'1.2',t:['بطری‌های شامپاین، مرغ جیغ جیغو، موشک، شمشیر، گیتار و باگت','قالی زیر بطری','فوران شامپاین سمت نفر انتخاب‌شده']},
+{v:'1.1',t:['حالت یک چرخش و دو چرخش','نمایش شماره‌ی نسخه']}];
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function showLog(){
+  const a=CL.slice(0,3);
+  $('log').innerHTML=`<div class='logbox'><h2>🎉 آخرین تغییرات (نسخه‌ی ${a[0].v})</h2>${a.map((c,i)=>(i?`<h3>نسخه‌ی ${c.v}</h3>`:'')+`<ul>${c.t.map(x=>`<li>${x}</li>`).join('')}</ul>`).join('')}<button onclick='closeLog(0)'>باشه، بزن بریم 🚀</button><button class='alt' onclick='closeLog(1)'>دیگه نشون نده (تا آپدیت بعدی)</button></div>`;
+  $('log').style.display='flex';
+}
+function closeLog(h){$('log').style.display='none';if(h)ls('tod-hide',VERSION)}
+function setTheme(t){document.body.classList.toggle('light',t==='light');$('thm').textContent=t==='light'?'🌙':'☀️'}
+function toggleTheme(){const t=document.body.classList.contains('light')?'dark':'light';setTheme(t);ls('tod-theme',t)}
+setTheme(ls('tod-theme')||(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'));
+if(ls('tod-hide')!==VERSION)showLog();
+</script>
+</body>
+</html>
