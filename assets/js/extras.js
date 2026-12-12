@@ -7,6 +7,8 @@ addEventListener('pointermove', e => cat.querySelectorAll('.pupil').forEach(p =>
 document.querySelectorAll('.road .locked').forEach(li => li.onclick = () =>
   li.animate([{translate: '0'}, {translate: '-8px'}, {translate: '8px'}, {translate: '0'}], 300));
 
+const nudge = document.getElementById('nudge');
+setTimeout(() => { if (box.hidden) { nudge.hidden = false; setTimeout(() => nudge.hidden = true, 7000) } }, 8000);
 const say = (txt, me) => {
   const p = document.createElement('p'); p.dir = 'auto'; p.className = me ? 'me' : 'bot';
   p.textContent = txt; out.append(p); out.scrollTop = out.scrollHeight;
@@ -30,6 +32,7 @@ const run = raw => {
   say(c, true); say(Object.hasOwn(cmds, c) ? cmds[c]() : T.none);
 };
 cat.onclick = () => {
+  nudge.hidden = true;
   box.hidden = !box.hidden;
   cat.classList.add('meow'); setTimeout(() => cat.classList.remove('meow'), 1000);
   if (!box.hidden) { if (!out.children.length) say(T.hi); input.focus({preventScroll: true}) }

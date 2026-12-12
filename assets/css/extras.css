@@ -36,3 +36,6 @@ footer{padding-bottom:80px}
 #out .bot{background:var(--bg);color:var(--text)}#out .me{background:var(--violet);color:#14061f;width:max-content;max-width:90%;margin-inline-start:auto}
 .chips2{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.chips2 button{font:inherit;font-size:.85rem;padding:2px 12px;border-radius:14px;border:1px solid var(--violet);background:none;color:inherit;cursor:pointer}.chips2 button:hover{background:var(--violet);color:#14061f}
 #cmd{width:100%;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:inherit;font:inherit}
+
+.nudge{position:fixed;right:14px;bottom:118px;z-index:19;max-width:230px;padding:8px 14px;border-radius:16px 16px 4px 16px;background:var(--violet);color:#14061f;font-weight:700;font-size:.9rem;box-shadow:0 8px 24px #0008;animation:pop .3s}.nudge[hidden]{display:none}
+@media(max-width:720px){header{gap:8px;padding:6px 14px;flex-wrap:wrap}header .brand{width:62px;height:54px}header .menu,header .theme,header .lang{flex:none}.lang a{padding:2px 9px}}
