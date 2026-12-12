@@ -1,0 +1,3 @@
+:root{--fe:"Manrope";--ff:"Tajawal";--r:18px}
+[data-theme=dark]{--bg:#0a1514;--ink:#e4f5f2;--card:#112321;--ac:#2dd4bf;}
+[data-theme=light]{--bg:#f2f9f8;--ink:#0b2523;--card:#ffffff;--ac:#0d9488;}

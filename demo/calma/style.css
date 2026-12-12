@@ -1,0 +1,3 @@
+:root{--fe:"DM Sans";--ff:"Markazi Text";--r:20px}
+[data-theme=dark]{--bg:#0d1b1f;--ink:#e3f4f4;--card:#14292e;--ac:#5eead4;}
+[data-theme=light]{--bg:#f3fafa;--ink:#0f2b30;--card:#ffffff;--ac:#0f9b94;}

@@ -1,0 +1,3 @@
+:root{--fe:"Poppins";--ff:"Lemonada";--r:26px}
+[data-theme=dark]{--bg:#071522;--ink:#e6f4ff;--card:#0e2438;--ac:#38bdf8;}
+[data-theme=light]{--bg:#eef8ff;--ink:#08243a;--card:#ffffff;--ac:#0284c7;}

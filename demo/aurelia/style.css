@@ -1,0 +1,3 @@
+:root{--fe:"Cormorant Garamond";--ff:"El Messiri";--r:2px}
+[data-theme=dark]{--bg:#14110c;--ink:#f4ead0;--card:#1f1a12;--ac:#d4af37;}
+[data-theme=light]{--bg:#faf6ec;--ink:#2a2110;--card:#ffffff;--ac:#a67c00;}

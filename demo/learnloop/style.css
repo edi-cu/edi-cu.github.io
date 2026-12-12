@@ -1,0 +1,3 @@
+:root{--fe:"Nunito";--ff:"Almarai";--r:22px}
+[data-theme=dark]{--bg:#1a1209;--ink:#fff1e0;--card:#2a1d10;--ac:#fb923c;}
+[data-theme=light]{--bg:#fff8ef;--ink:#3b2208;--card:#ffffff;--ac:#ea580c;}

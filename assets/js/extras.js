@@ -8,7 +8,14 @@ document.querySelectorAll('.road .locked').forEach(li => li.onclick = () =>
   li.animate([{translate: '0'}, {translate: '-8px'}, {translate: '8px'}, {translate: '0'}], 300));
 
 const nudge = document.getElementById('nudge');
-setTimeout(() => { if (box.hidden) { nudge.hidden = false; setTimeout(() => nudge.hidden = true, 7000) } }, 8000);
+let li = 0;
+setTimeout(function talk() {
+  if (box.hidden && !document.hidden) {
+    nudge.textContent = T.lines[li++ % T.lines.length]; nudge.hidden = false;
+    setTimeout(() => nudge.hidden = true, 6500);
+  }
+  setTimeout(talk, 22000 + Math.random() * 8000);
+}, 8000);
 const say = (txt, me) => {
   const p = document.createElement('p'); p.dir = 'auto'; p.className = me ? 'me' : 'bot';
   p.textContent = txt; out.append(p); out.scrollTop = out.scrollHeight;
@@ -53,3 +60,11 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     setTimeout(type, wait);
   })();
 }
+
+document.querySelectorAll('.tabs [data-f]').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('#projects .project').forEach(c => c.hidden = b.dataset.f !== 'all' && c.dataset.k !== b.dataset.f);
+});
+
+document.querySelectorAll('.project:not(.sc-banner)').forEach(c => { c.addEventListener('pointerleave', () => c.style.transform = '');
+  c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); c.style.transform = `perspective(800px) rotateY(${((e.clientX - r.x) / r.width - .5) * 7}deg) rotateX(${(.5 - (e.clientY - r.y) / r.height) * 7}deg) translateY(-4px)` }) });

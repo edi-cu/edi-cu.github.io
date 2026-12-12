@@ -1,0 +1,3 @@
+:root{--fe:"Oswald";--ff:"Changa";--r:0px}
+[data-theme=dark]{--bg:#0a0a0a;--ink:#f4f4f0;--card:#161616;--ac:#a3e635;}
+[data-theme=light]{--bg:#f1f1ea;--ink:#0a0a0a;--card:#ffffff;--ac:#4d7c0f;}

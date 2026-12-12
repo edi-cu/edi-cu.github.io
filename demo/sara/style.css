@@ -1,0 +1,3 @@
+:root{--fe:"Bricolage Grotesque";--ff:"Vazirmatn";--r:0px}
+[data-theme=dark]{--bg:#111111;--ink:#f5efe6;--card:#1b1b1b;--ac:#ff5a1f;}
+[data-theme=light]{--bg:#f3ece0;--ink:#171717;--card:#fbf7ef;--ac:#ff4d00;}

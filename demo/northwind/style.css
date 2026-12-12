@@ -1,0 +1,3 @@
+:root{--fe:"Space Grotesk";--ff:"IBM Plex Sans Arabic";--r:14px}
+[data-theme=dark]{--bg:#0b1020;--ink:#e7ebff;--card:#141a33;--ac:#818cf8;}
+[data-theme=light]{--bg:#f6f7ff;--ink:#10142b;--card:#ffffff;--ac:#4f46e5;}

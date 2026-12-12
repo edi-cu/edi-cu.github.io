@@ -1,10 +1,12 @@
 # Edit the text here, then run: python tools/build.py
 from pathlib import Path
 import json
+import sys; sys.path.insert(0,str(Path(__file__).resolve().parent))
+import showcase
 GITHUB="https://github.com/edi-cu"; TELEGRAM="https://t.me/Edi_cu"; DISCORD="edi_cu"; X="https://x.com/_mobinz_"
 T={
 "en":dict(dir="ltr",title="EDI 🐾 Code, learn, create",desc="EDI’s portfolio: Computer Engineering, Python, AI, RAG and Multi-Agent systems.",
- skip="Skip to content",menu="Menu",nav=["About","Skills","Projects","Education","Contact"],
+ skip="Skip to content",menu="Menu",nav=["About","Skills","Work","Education","Contact"],
  h1="Learning today. Creating tomorrow.",lead="Junior engineer, fresh Python explorer, and a mind full of things not built yet.",cta="See my projects",cta2="Contact me",
  about=["I’m a junior engineer just getting started with Python. Every bug is a small boss fight, and every fix is a level up.","My goal is simple: be better than yesterday and keep turning ideas into things you can actually use."],
  learnl=["Python","Git and GitHub","HTML, CSS, JavaScript","Artificial Intelligence","RAG architecture","Multi-Agent systems"],learn="Learning now",
@@ -13,7 +15,7 @@ T={
  edu=[("M.Sc. Computer Engineering and Science, Software","In progress"),("B.Sc. Computer Engineering","Completed")],
  contact="Have a question or an idea? Say hi.",copy="Copy Discord ID",done="Copied!",tg="Telegram"),
 "fa":dict(dir="rtl",title="EDI 🐾 کد، یادگیری، خلق",desc="نمونه‌کارهای EDI: مهندسی کامپیوتر، پایتون، هوش مصنوعی، RAG و سیستم‌های چندعاملی.",
- skip="رفتن به محتوا",menu="منو",nav=["درباره من","مهارت‌ها","پروژه‌ها","تحصیلات","تماس"],
+ skip="رفتن به محتوا",menu="منو",nav=["درباره من","مهارت‌ها","کارها","تحصیلات","تماس"],
  h1="امروز یاد می‌گیرم، فردا خلق می‌کنم",lead="مهندس جونیور، تازه‌وارد دنیای پایتون، با ذهنی پر از چیزهایی که هنوز ساخته نشده‌اند.",cta="دیدن پروژه‌ها",cta2="تماس با من",
  about=["یک مهندس جونیورم که تازه پایتون یاد می‌گیرد. هر باگ برایم یک غول مرحله است و هر رفع خطا یعنی یک مرحله بالاتر.","هدفم ساده است: هر روز بهتر از دیروز باشم و ایده‌ها را به چیزهایی واقعی و کاربردی تبدیل کنم."],
  learnl=["پایتون","Git و GitHub","HTML، CSS و JavaScript","هوش مصنوعی","معماری RAG","سیستم‌های چندعاملی"],learn="در حال یادگیری",
@@ -30,24 +32,31 @@ for l,t in T.items():
     social=f'<a href="{GITHUB}" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">{ic("github")}</a><a href="{TELEGRAM}" target="_blank" rel="noopener noreferrer" aria-label="{t["tg"]}" title="{t["tg"]}">{ic("telegram")}</a><a href="{X}" target="_blank" rel="noopener noreferrer" aria-label="X" title="X">{ic("x")}</a><button class="discord" data-id="{DISCORD}" data-done="{t["done"]}" aria-label="{t["copy"]}: {DISCORD}" title="Discord: {DISCORD}">{ic("discord")}</button>'
     keys=[["python"],["git","github"],["html5","css3","javascript"],"🧠","📚","🤝"]
     skill=lambda i,n:f'<li><span class="logos" aria-hidden="true">{keys[i] if isinstance(keys[i],str) else "".join(f"<b class={k}>{ic(k)}</b>" for k in keys[i])}</span><span>{n}</span></li>'
-    x=dict(road="Learning quest",sub="Every skill is a level. Unlock them one by one.",lv="Level",lock="Locked",now="Playing now",notes="Learning notes",soon="The first note is on its way 🐾",cat="Ask the cat",meow="Meow!",nudge="Meow! I can help you… if you pet me 🐾",alt="Creating tomorrow. Learning today.",play="Play now",me="EDI with his cup",
- hi="Meow! I am EDI’s cat 🐈‍⬛ I can guide you around. Tap something or type help.",help="Try: about, skills, projects, education, game, contact, notes, meow, clear",none="Unknown command. Try help",go="Here you go 🐾",chips=["about","skills","projects","game","contact"]) if l=="en" else dict(road="مسیر یادگیری",sub="هر مهارت یک مرحله است. یکی‌یکی بازشان می‌کنم.",lv="مرحله",lock="قفل",now="در حال بازی",notes="یادداشت‌های یادگیری",soon="اولین یادداشت در راه است 🐾",cat="از گربه بپرس",meow="میو!",nudge="میو! اگه نازم کنی می‌تونم کمکت کنم 🐾",alt="فردا خلق می‌کنم، امروز یاد می‌گیرم",play="بازی کن",me="EDI با لیوانش",
- hi="میو! من گربه EDI هستم 🐈‍⬛ راهنمای سایتم. یکی از دکمه‌ها را بزن یا help بنویس.",help="امتحان کن: about، skills، projects، education، game، contact، notes، meow، clear",none="دستور ناشناخته. help را امتحان کن",go="بفرما 🐾",chips=["about","skills","projects","game","contact"])
+    x=dict(road="Learning quest",sub="Every skill is a level. Unlock them one by one.",lv="Level",lock="Locked",now="Playing now",notes="Learning notes",soon="The first note is on its way 🐾",cat="Ask the cat",meow="Meow!",nudge="Meow! I can help you… if you pet me 🐾",work="Projects and designs",all="All",code="Code and games",web="Web design",concept="Concept design",open="Open live demo",
+ lines=["Meow! I can help you… if you pet me 🐾","Psst… the Website Showcase is in Work 👀","Every bug is just a level boss 🎮","Meow! I can help you… if you pet me 🐾","Try the 🌙 switch. It changes the whole mood","Need a website like these? Tap Contact 💜"],alt="Creating tomorrow. Learning today.",play="Play now",me="EDI with his cup",
+ hi="Meow! I’m EDI’s cat 🐈‍⬛ I know everything. Ask me, or tap a button.",help="Try: about, skills, projects, education, game, contact, notes, meow, clear",none="Unknown command. Try help",go="Here you go 🐾",chips=["about","skills","projects","game","contact"]) if l=="en" else dict(road="مسیر یادگیری",sub="هر مهارت یک مرحله است. یکی‌یکی بازشان می‌کنم.",lv="مرحله",lock="قفل",now="در حال بازی",notes="یادداشت‌های یادگیری",soon="اولین یادداشت در راه است 🐾",cat="از گربه بپرس",meow="میو!",nudge="میو! اگه نازم کنی می‌تونم کمکت کنم 🐾",work="پروژه‌ها و طراحی‌ها",all="همه",code="کد و بازی",web="طراحی سایت",concept="طرح مفهومی",open="دیدن دموی زنده",
+ lines=["میو! اگه نازم کنی می‌تونم کمکت کنم 🐾","هی… نمایشگاه وب‌سایت توی بخش کارهاست 👀","هر باگ فقط یه غول مرحله‌ست 🎮","میو! اگه نازم کنی می‌تونم کمکت کنم 🐾","کلید 🌙 رو امتحان کن، حال‌وهوای کل سایت عوض می‌شه","سایتی مثل این‌ها لازم داری؟ برو سراغ تماس 💜"],alt="فردا خلق می‌کنم، امروز یاد می‌گیرم",play="بازی کن",me="EDI با لیوانش",
+ hi="میو! من گربه EDI هستم 🐈‍⬛ همچیو میدونم ازم بپرس یا یکی از دکمه‌ها را بزن.",help="امتحان کن: about، skills، projects، education، game، contact، notes، meow، clear",none="دستور ناشناخته. help را امتحان کن",go="بفرما 🐾",chips=["about","skills","projects","game","contact"])
     labels={"en":dict(about="About",skills="Skills",projects="Projects",game="Game",contact="Contact"),"fa":dict(about="درباره من",skills="مهارت‌ها",projects="پروژه‌ها",game="بازی",contact="تماس")}[l]
     num=lambda i:str(i+1) if l=="en" else "۱۲۳۴۵۶۷۸۹"[i]
     road="".join(f'<li class="reveal {"open" if i==0 else "locked"}"><span class="logos" aria-hidden="true">{keys[i] if isinstance(keys[i],str) else "".join(f"<b class={k}>{ic(k)}</b>" for k in keys[i])}</span><div><small>{x["lv"]} {num(i)} · {x["now"] if i==0 else "🔒 "+x["lock"]}</small><strong>{n}</strong>{"<i class=bar></i>" if i==0 else ""}</div></li>' for i,n in enumerate(t["learnl"]))
     extra=f'<section id="notes"><h2>{x["notes"]}</h2><article class="note"><span class="tag">#1</span><h3>✍️ ...</h3><p>{x["soon"]}</p><i class="bar"></i></article></section>'
-    tdata=json.dumps(dict(hi=x["hi"],help=x["help"],none=x["none"],go=x["go"]),ensure_ascii=False)
+    tdata=json.dumps(dict(lines=x["lines"],hi=x["hi"],help=x["help"],none=x["none"],go=x["go"]),ensure_ascii=False)
     chips="".join(f'<button type="button" data-c="{c}">{labels[c]}</button>' for c in x["chips"])
     cat=f'<div class="nudge" id="nudge" hidden>{x["nudge"]}</div><div class="catbox" id="catbox" hidden data-t=\'{tdata}\'><div id="out" aria-live="polite"></div><div class="chips2">{chips}</div><input id="cmd" dir="auto" autocomplete="off" spellcheck="false" aria-label="{x["cat"]}" placeholder="help"></div><button class="cat" type="button" aria-label="{x["cat"]}" aria-controls="catbox" data-meow="{x["meow"]}"><svg viewBox="0 0 120 104" aria-hidden="true"><path class="tail" d="M92 96C122 96 116 62 104 58"/><path class="fur" d="M22 56L18 6L46 24Q60 20 74 24L102 6L98 56Q100 92 60 92Q20 92 22 56Z"/><path class="inner" d="M26 20L40 28L28 38ZM94 20L80 28L92 38Z"/><ellipse class="eye" cx="43" cy="52" rx="10" ry="11"/><circle class="pupil" cx="43" cy="52" r="6"/><ellipse class="eye" cx="77" cy="52" rx="10" ry="11"/><circle class="pupil" cx="77" cy="52" r="6"/><path class="nose" d="M55 66H65L60 72Z"/><path class="line" d="M60 72Q55 80 49 75M60 72Q65 80 71 75M34 68L6 63M34 75L8 80M86 68L114 63M86 75L112 80"/><path class="fur" d="M32 104Q32 86 44 86T56 104ZM64 104Q64 86 76 86T88 104Z"/></svg></button>'
     play=f'<a class="btn play" href="../game/">▶ {x["play"]}</a>'
-    pr="".join(f'<article class="project reveal"><div class="preview" aria-hidden="true">{e}</div><h3 dir="auto">{n}</h3><p>{d}</p>{"<details><summary>"+t["more"]+"</summary><p>"+x2+"</p></details>" if x2 else ""}{play if i==1 else ""}<a class="link" href="{GITHUB}" target="_blank" rel="noopener noreferrer">GitHub</a></article>' for i,(e,n,d,x2) in enumerate(t["projects"]))
+    P={"en":[("🤖","EDI AI Matrix","An intelligent chatbot built on RAG and a team of cooperating agents.",["RAG","Multi-Agent","Chatbot"]),("🍾","Truth or Dare","A Persian party game: spin the bottle, pick your fate, and let the night get interesting.",["HTML","CSS","JavaScript"]),("🧩","Colorful Flag Extension","A custom browser extension with a colorful flag. My first step into building extensions.",["Browser extension"])],
+"fa":[("🤖","EDI AI Matrix","چت‌بات هوشمند بر پایه RAG و تیمی از عامل‌های همکار.",["RAG","چندعاملی","چت‌بات"]),("🍾","جرات یا حقیقت","بازی دورهمی فارسی: بطری را بچرخان، سرنوشتت را انتخاب کن و بگذار شب جذاب شود.",["HTML","CSS","JavaScript"]),("🧩","افزونه پرچم رنگی","افزونه کاستوم مرورگر با پرچم رنگی؛ اولین قدمم در دنیای ساخت افزونه.",["افزونه مرورگر"])]}[l]
+    pr="".join(f'<article class="project reveal" data-k="code"><div class="preview" aria-hidden="true">{e}</div><h3 dir="auto">{n}</h3><p>{d}</p><div class="tags">{"".join(f"<span>{g}</span>" for g in tg)}</div>{play if i==1 else ""}<a class="link" href="{GITHUB}" target="_blank" rel="noopener noreferrer">GitHub</a></article>' for i,(e,n,d,tg) in enumerate(P))
+    dg=""
+    tabs=""
+    ban=f'<a class="sc-banner reveal" href="../showcase/"><div class="orbs" aria-hidden="true"><span>🛒</span><span>🍽️</span><span>📊</span><span>🏛️</span><span>✈️</span></div><div><small>{x["web"]} · 12</small><h3>{"Website Showcase" if l=="en" else "نمایشگاه وب‌سایت"}</h3><p>{"12 concept websites in 12 industries. Each one live, bilingual and fully independent." if l=="en" else "۱۲ وب‌سایت مفهومی در ۱۲ حوزه. همه زنده، دوزبانه و کاملاً مستقل."}</p><span class="btn play">{"Explore the showcase →" if l=="en" else "ورود به نمایشگاه ←"}</span></div></a>'
     sw="".join(f'<a href="../{c}/" data-lang="{c}" lang="{c}"{" aria-current=page" if c==l else ""}>{c.upper()}</a>' for c in T)
     (root/l/"index.html").write_text(f'''<!doctype html>
 <html lang="{l}" dir="{t["dir"]}">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; frame-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script src="../assets/js/theme.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -64,13 +73,13 @@ for l,t in T.items():
 <body>
 <a class="skip" href="#main">{t["skip"]}</a>
 <header><a href="#main" aria-label="EDI"><img src="../assets/img/logo.png" alt="EDI" class="brand"></a>
-<button class="menu" aria-expanded="false">{t["menu"]}</button><nav>{links}</nav><button class="theme" type="button" aria-label="{"Light / dark mode" if l=="en" else "حالت روشن / تاریک"}"><span></span></button><div class="lang">{sw}</div></header>
+<button class="menu" aria-expanded="false"aria-label="{t["menu"]}">☰</button><nav>{links}</nav><button class="theme" type="button" aria-label="{"Light / dark mode" if l=="en" else "حالت روشن / تاریک"}"><span></span></button><div class="lang">{sw}</div></header>
 <main id="main">
 <section class="hero"><canvas id="net" aria-hidden="true"></canvas><div><h1 data-alt="{x["alt"]}">{t["h1"]}</h1><p>{t["lead"]}</p><a class="btn" href="#projects">{t["cta"]}</a> <a class="btn ghost" href="#contact">{t["cta2"]}</a></div>
 <img src="../assets/img/logo.png" alt="" class="mark"></section>
 <section id="about"><h2>{N[0]}</h2><div class="aboutgrid"><img class="me" src="../assets/img/me.jpg" alt="{x["me"]}" width="260" height="260" loading="lazy"><div>{"".join(f"<p>{p}</p>" for p in t["about"])}</div></div></section>
 <section id="skills"><h2>{N[1]} · {x["road"]}</h2><p>{x["sub"]}</p><ol class="road">{road}</ol></section>
-<section id="projects"><h2>{N[2]}</h2><div class="grid">{pr}</div></section>
+<section id="projects"><h2>{x["work"]}</h2>{tabs}<div class="grid">{pr}</div>{ban}</section>
 <section id="education"><h2>{N[3]}</h2><ol class="timeline">{"".join(f'<li class="reveal {"now" if i==0 else "done"}"><i aria-hidden="true">{"🚀" if i==0 else "🎓"}</i><h3>{a}</h3><span class="badge">{b}</span></li>' for i,(a,b) in enumerate(t["edu"]))}</ol></section>
 {extra}
 <section id="contact"><h2>{N[4]}</h2><p>{t["contact"]}</p><div class="social">{social}</div></section>
@@ -79,3 +88,5 @@ for l,t in T.items():
 <script src="../assets/js/main.js"></script><script src="../assets/js/extras.js"></script>
 </body></html>
 ''',encoding="utf-8")
+
+showcase.build(root)

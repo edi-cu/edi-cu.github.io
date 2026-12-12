@@ -1,0 +1,3 @@
+:root{--fe:"Inter";--ff:"Noto Sans Arabic";--r:12px}
+[data-theme=dark]{--bg:#0a0f1a;--ink:#e5edf9;--card:#121a2b;--ac:#22d3ee;}
+[data-theme=light]{--bg:#eef3fa;--ink:#0b1424;--card:#ffffff;--ac:#0891b2;}

@@ -1,0 +1,3 @@
+:root{--fe:"Jost";--ff:"Reem Kufi";--r:0px}
+[data-theme=dark]{--bg:#161513;--ink:#ece8df;--card:#211f1c;--ac:#d9c7a0;}
+[data-theme=light]{--bg:#e9e5dc;--ink:#1b1a17;--card:#f4f1ea;--ac:#1b1a17;}
