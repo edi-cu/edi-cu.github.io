@@ -55,3 +55,23 @@ footer{padding-bottom:80px}
 .project:not(.sc-banner){position:relative;overflow:hidden}.project:not(.sc-banner)::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,#a855f726 50%,transparent 60%);transform:translateX(-120%);transition:transform .7s;pointer-events:none}.project:not(.sc-banner):hover::after{transform:translateX(120%)}
 .project .preview{transition:transform .4s}.project:hover .preview{transform:scale(1.04) rotate(-1deg)}
 @media(max-width:600px){.sc-banner{grid-template-columns:1fr}}
+
+.project{border:1px solid transparent!important;background:radial-gradient(260px at var(--x,50%) var(--y,-40%),#a855f733,transparent) padding-box,linear-gradient(var(--panel),var(--panel)) padding-box,conic-gradient(from var(--a,0deg),var(--line),var(--violet),#ec4899,var(--line)) border-box!important;animation:spin 6s linear infinite}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}@keyframes spin{to{--a:360deg}}
+.idx{position:absolute;top:6px;inset-inline-end:16px;z-index:1;font:700 3.2rem/1 "Space Grotesk",sans-serif;color:transparent;-webkit-text-stroke:1px #a855f788;pointer-events:none}
+.project .preview{height:160px;background:radial-gradient(circle at 25% 20%,#a855f755,transparent 55%),radial-gradient(circle at 80% 85%,#ec489944,transparent 55%),var(--bg);font-size:4.4rem}
+.preview span{display:inline-block;animation:bob 4s ease-in-out infinite;filter:drop-shadow(0 10px 18px #a855f799)}
+.sc-banner{padding:34px 38px;background:radial-gradient(circle at 15% 20%,#a855f744,transparent 50%),radial-gradient(circle at 90% 90%,#ec489933,transparent 50%),var(--panel)}
+.sc-banner h3{font-size:2.2rem;background:linear-gradient(120deg,var(--text),var(--violet),#ec4899);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sc-banner .tags{margin:10px 0 14px}.sc-banner .tags span{border-color:var(--violet);color:var(--text)}
+.stack{position:relative;width:210px;height:140px;flex:none}
+.win{position:absolute;width:150px;height:98px;border-radius:12px;border:1px solid #ffffff2e;box-shadow:0 12px 28px #000a;overflow:hidden;transition:transform .5s}
+.win::before{content:"";display:block;height:14px;background:#0005}
+.win::after{content:"";position:absolute;inset:26px 12px 12px;border-radius:6px;background:linear-gradient(#ffffff55 0 8px,transparent 8px 16px,#ffffff2a 16px 24px,transparent 24px 32px,#ffffff2a 32px 40px)}
+.w1{background:#14110c;inset-inline-start:0;top:24px;transform:rotate(-9deg)}.w2{background:#4f46e5;inset-inline-start:30px;top:6px;transform:rotate(2deg)}.w3{background:#0d9488;inset-inline-start:60px;top:26px;transform:rotate(11deg)}
+.sc-banner:hover .w1{transform:rotate(-15deg) translateX(-16px)}.sc-banner:hover .w2{transform:translateY(-10px) scale(1.04)}.sc-banner:hover .w3{transform:rotate(17deg) translateX(16px)}
+@media(max-width:600px){.stack{margin:auto}}
+
+.sc-banner.locked{cursor:pointer}.sc-banner.locked .stack{filter:grayscale(.85);opacity:.6}.sc-banner.locked .btn{background:var(--line);color:var(--text)}
+.lockbadge{position:absolute;top:14px;inset-inline-end:18px;font-size:1.8rem;animation:bob 3s ease-in-out infinite}.react{color:#61dafb}
+.typescript{color:#3178c6}.nodedotjs{color:#5fa04e}.fork{margin-top:6px;padding:10px 16px;border:1px dashed var(--violet);border-radius:14px;max-width:680px;margin-inline:auto}

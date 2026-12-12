@@ -67,6 +67,7 @@ def demo_page(d,i):
 <html lang="{d["l"]}" dir="{"rtl" if d["l"]=="fa" else "ltr"}" data-theme="{d["t"]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; base-uri 'none'">
 <title>{e(d["name"][0])} · concept design</title><meta name="description" content="{e(d["cap"][0])}">
+<script src="../../assets/js/boot.js" data-k="d-{d["id"]}-t" data-t="{d["t"]}"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family={fam}&display=swap"><link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="style.css"></head>
 <body class="a-{d["arch"]}" data-id="{d["id"]}" data-l="{d["l"]}" data-t="{d["t"]}">
 <header class="h"><a class="brand" href="#">{d["emoji"]} {tx(d["name"])}</a><div class="ctl">{cart}<button type="button" data-act="theme" aria-label="Theme">◐</button><button type="button" data-act="lang" aria-label="Language">FA</button></div></header>
@@ -108,7 +109,8 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;paddin
 DEMO_JS='''const b = document.body, id = b.dataset.id, root = document.documentElement;
 const get = (k, d) => { try { return localStorage.getItem(`d-${id}-${k}`) || d } catch { return d } };
 const put = (k, v) => { try { localStorage.setItem(`d-${id}-${k}`, v) } catch {} };
-let L = get('l', b.dataset.l), T = get('t', b.dataset.t);
+let L = 'en'; try { L = localStorage.getItem('edi-lang') === 'fa' ? 'fa' : 'en' } catch {}
+let T = get('t', b.dataset.t);
 const lb = document.querySelector('[data-act=lang]'), toast = document.getElementById('toast');
 const apply = () => {
   root.lang = L; root.dir = L === 'fa' ? 'rtl' : 'ltr'; root.dataset.theme = T;
@@ -120,7 +122,7 @@ const apply = () => {
 const say = (en, fa) => { toast.textContent = L === 'fa' ? fa : en; toast.classList.add('on'); setTimeout(() => toast.classList.remove('on'), 1800) };
 let yearly = false;
 document.querySelector('[data-act=theme]').onclick = () => { T = T === 'dark' ? 'light' : 'dark'; put('t', T); apply() };
-lb.onclick = () => { L = L === 'fa' ? 'en' : 'fa'; put('l', L); apply() };
+lb.onclick = () => { L = L === 'fa' ? 'en' : 'fa'; try { localStorage.setItem('edi-lang', L) } catch {} apply() };
 let cart = 0;
 document.querySelectorAll('[data-cart]').forEach(x => x.onclick = () => {
   const c = document.getElementById('cart'); if (c) c.textContent = ++cart;
@@ -149,7 +151,21 @@ draw(0);
 setTimeout(() => document.querySelectorAll('[data-w]').forEach(i => i.style.width = i.dataset.w + '%'), 300);
 apply();
 '''
+LOCKED=True  # set to False and rebuild to publish the Website Showcase again
+STUB='''<!doctype html><html lang="en" dir="ltr" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'">
+<script src="{u}assets/js/boot.js" data-k="edi-theme" data-t="dark"></script><title>EDI</title><link rel="icon" href="{u}assets/img/favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&family=Vazirmatn:wght@400;700&display=swap"><link rel="stylesheet" href="{u}assets/css/style.css"><link rel="stylesheet" href="{u}assets/css/lock.css"></head>
+<body><main class="lockpage"><img src="{u}assets/img/logo.png" alt="EDI" width="160"><h1 data-en="Coming soon 🔒" data-fa="به‌زودی 🔒">Coming soon 🔒</h1><p data-en="This section is being polished. Check back later." data-fa="این بخش در حال صیقل خوردن است. بعداً سر بزن.">This section is being polished. Check back later.</p><a class="btn" href="{u}" data-en="Back to EDI" data-fa="برگشت به سایت">Back to EDI</a></main><script src="{u}assets/js/lock.js"></script></body></html>
+'''
+def lock(root):
+    import shutil
+    for n in ("demo","showcase"): shutil.rmtree(root/n,ignore_errors=True)
+    pages=[("showcase",1)]+[("showcase/"+d["id"],2) for d in DEMOS]+[("demo/"+d["id"],2) for d in DEMOS]
+    for rel,depth in pages:
+        p=root/rel; p.mkdir(parents=True,exist_ok=True); (p/"index.html").write_text(STUB.format(u="../"*depth),encoding="utf-8")
 def build(root):
+    if LOCKED: return lock(root)
     d0=root/"demo"; d0.mkdir(exist_ok=True)
     (d0/"base.css").write_text(BASE_CSS,encoding="utf-8"); (d0/"demo.js").write_text(DEMO_JS,encoding="utf-8")
     for i,d in enumerate(DEMOS):

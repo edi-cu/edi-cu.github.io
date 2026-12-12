@@ -32,3 +32,5 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   });
   if (!still) requestAnimationFrame(draw);
 })();
+
+try { localStorage.setItem('edi-lang', document.documentElement.lang) } catch {}

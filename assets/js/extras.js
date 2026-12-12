@@ -26,9 +26,10 @@ const cmds = {
   help: () => T.help,
   about: () => document.querySelector('#about p').textContent + '\n' + go('about'),
   skills: () => list('.road strong') + '\n' + go('skills'),
-  projects: () => list('.project h3') + '\n' + go('projects'),
+  showcase: () => go('projects'),
+  projects: () => go('projects'),
   education: () => list('.timeline h3') + '\n' + go('education'),
-  game: () => go('projects'),
+  game: () => { setTimeout(() => location.href = '../game/', 900); return T.gogame },
   contact: () => go('contact'),
   notes: () => go('notes'),
   meow: () => '=^.^=',
@@ -68,3 +69,9 @@ document.querySelectorAll('.tabs [data-f]').forEach(b => b.onclick = () => {
 
 document.querySelectorAll('.project:not(.sc-banner)').forEach(c => { c.addEventListener('pointerleave', () => c.style.transform = '');
   c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); c.style.transform = `perspective(800px) rotateY(${((e.clientX - r.x) / r.width - .5) * 7}deg) rotateX(${(.5 - (e.clientY - r.y) / r.height) * 7}deg) translateY(-4px)` }) });
+
+let sayTimer;
+document.querySelectorAll('[data-say]').forEach(el => {
+  const f = () => { nudge.textContent = el.dataset.say; nudge.hidden = false; cat.classList.add('meow'); setTimeout(() => cat.classList.remove('meow'), 1000); clearTimeout(sayTimer); sayTimer = setTimeout(() => nudge.hidden = true, 6500) };
+  el.onclick = f; el.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f() } };
+});
