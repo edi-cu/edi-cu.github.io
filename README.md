@@ -58,10 +58,10 @@ python -m http.server 8000   # then open http://localhost:8000
 
 ## 📬 Say hi
 
-[![GitHub](https://img.shields.io/badge/GitHub-edi--cu-181717?logo=github)](https://github.com/edi-cu)
-[![Telegram](https://img.shields.io/badge/Telegram-Edi__cu-26a5e4?logo=telegram&logoColor=white)](https://t.me/Edi_cu)
-[![X](https://img.shields.io/badge/X-_mobinz__-000000?logo=x&logoColor=white)](https://x.com/_mobinz_)
-[![Discord](https://img.shields.io/badge/Discord-join-5865f2?logo=discord&logoColor=white)](https://discord.gg/pbYJfBNGqv)
+[![GitHub](https://img.shields.io/badge/GitHub-181717?logo=github)](https://github.com/edi-cu)
+[![Telegram](https://img.shields.io/badge/Telegram-26a5e4?logo=telegram&logoColor=white)](https://t.me/Edi_cu)
+[![X](https://img.shields.io/badge/-000000?logo=x&logoColor=white)](https://x.com/_mobinz_)
+[![Discord](https://img.shields.io/badge/Discord-5865f2?logo=discord&logoColor=white)](https://discord.gg/pbYJfBNGqv)
 
 ---
 
