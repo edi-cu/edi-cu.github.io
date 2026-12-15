@@ -8,7 +8,7 @@
 
 [![Live site](https://img.shields.io/badge/🌐_Live_site-edi--core.cv-a855f7?style=for-the-badge)](https://edi-core.cv)
 [![English](https://img.shields.io/badge/🇬🇧_English-open-1f1633?style=for-the-badge)](https://edi-core.cv/en/)
-[![فارسی](https://img.shields.io/badge/🇮🇷_فارسی-باز_کن-1f1633?style=for-the-badge)](https://edi-core.cv/fa/)
+[![Persian](https://img.shields.io/badge/🇮🇷_Persian-open-1f1633?style=for-the-badge)](https://edi-core.cv/fa/)
 
 ![HTML5](https://img.shields.io/badge/HTML5-e34f26?logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572b6?logo=css3&logoColor=white)
