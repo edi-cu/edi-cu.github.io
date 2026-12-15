@@ -48,3 +48,5 @@ addEventListener('scroll', () => {
     if (location.hash !== (id ? '#' + id : '') && (id || location.hash)) history.replaceState(null, '', location.pathname + location.search + (id ? '#' + id : ''));
   });
 }, {passive: true});
+
+document.querySelectorAll('.mail').forEach(a => a.href = 'mailto:' + a.dataset.u + '@' + a.dataset.d);
