@@ -7,7 +7,7 @@ GITHUB="https://github.com/edi-cu"; TELEGRAM="https://t.me/Edi_cu"; DISCORD="edi
 T={
 "en":dict(dir="ltr",title="EDI 🐾 Code, learn, create",desc="EDI’s portfolio: Computer Engineering, web development, AI and Multi-Agent systems.",
  skip="Skip to content",menu="Menu",nav=["About","Skills","Showcase","Education","Contact"],
- h1="Learning today. Creating tomorrow.",lead="Junior engineer stepping into web development, with a mind full of things not built yet.",cta="See my projects",cta2="Contact me",
+ h1="Learning today. Creating tomorrow.",lead="Junior engineer stepping into web development, with a mind full of things not built yet.",cta="Showcase",cta2="Contact me",
  about=["I’m a junior engineer heading into web development. Every bug is a small boss fight, and every fix is a level up.","My goal is simple: be better than yesterday and keep turning ideas into things you can actually use."],
  learnl=["HTML and CSS","Git and GitHub","JavaScript","React and TypeScript","Backend: Node.js and databases","Full-stack project"],learn="Learning now",
  projects=[("🤖","EDI AI Matrix","An intelligent chatbot based on RAG and Multi-Agent architecture.","It combines information retrieval with cooperating agents."),("🍾","Truth or Dare","A Persian web game with a spin-the-bottle twist.","Normal and bottle modes, selectable bottles and rugs, sound effects and animation. Built with AI assistance."),("🧩","Extension development","Building a browser extension.","")],
@@ -16,20 +16,20 @@ T={
  contact="Have a question or an idea? Say hi.",copy="Copy Discord ID",done="Copied!",tg="Telegram"),
 "fa":dict(dir="rtl",title="EDI 🐾 کد، یادگیری، خلق",desc="نمونه‌کارهای EDI: مهندسی کامپیوتر، توسعه وب، هوش مصنوعی و سیستم‌های چندعاملی.",
  skip="رفتن به محتوا",menu="منو",nav=["درباره من","مهارت‌ها","نمونه‌کارها","تحصیلات","تماس"],
- h1="امروز یاد می‌گیرم، فردا خلق می‌کنم",lead="مهندس جونیور در مسیر توسعه وب، با ذهنی پر از چیزهایی که هنوز ساخته نشده‌اند.",cta="دیدن پروژه‌ها",cta2="تماس با من",
+ h1="امروز یاد می‌گیرم، فردا خلق می‌کنم",lead="مهندس جونیور در مسیر توسعه وب، با ذهنی پر از چیزهایی که هنوز ساخته نشده‌اند.",cta="نمونه‌کارها",cta2="تماس با من",
  about=["یک مهندس جونیورم که مسیر توسعه وب را در پیش گرفته است. هر باگ برایم یک غول مرحله است و هر رفع خطا یعنی یک مرحله بالاتر.","هدفم ساده است: هر روز بهتر از دیروز باشم و ایده‌ها را به چیزهایی واقعی و کاربردی تبدیل کنم."],
  learnl=["HTML و CSS","Git و GitHub","JavaScript","React و TypeScript","بک‌اند: Node.js و دیتابیس","پروژه فول‌استک"],learn="در حال یادگیری",
  projects=[("🤖","EDI AI Matrix","چت‌بات هوشمند بر پایه معماری RAG و چندعاملی.","ترکیب بازیابی اطلاعات با عامل‌هایی که با هم همکاری می‌کنند."),("🍾","جرات یا حقیقت","بازی تحت وب فارسی با چرخاندن بطری.","حالت عادی و بطری، انتخاب بطری و قالی، صدا و انیمیشن. ساخته‌شده با کمک هوش مصنوعی."),("🧩","ساخت افزونه","ساخت افزونه مرورگر.","")],
  more="جزئیات",repo="مخزن گیت‌هاب",
  edu=[("کارشناسی ارشد مهندسی و علم کامپیوتر، نرم‌افزار","در حال تحصیل"),("کارشناسی مهندسی کامپیوتر","فارغ‌التحصیل")],
  contact="سؤال یا ایده‌ای داری؟ سلام کن.",copy="کپی آیدی دیسکورد",done="کپی شد!",tg="تلگرام")}
-ids=["about","skills","projects","education","contact"]
+ids=["about","skills","showcase","education","contact"]
 root=Path(__file__).resolve().parent.parent
 for l,t in T.items():
     N=t["nav"]; li=lambda x:"".join(f"<li>{i}</li>" for i in x)
     links="".join(f'<a href="#{i}">{n}</a>' for i,n in zip(ids,N))
     ic=lambda n:(Path(__file__).resolve().parent.parent/"assets/img/icons"/f"{n}.svg").read_text().replace("<svg ",'<svg aria-hidden="true" ',1)
-    social=f'<a href="{GITHUB}" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">{ic("github")}</a><a href="{TELEGRAM}" target="_blank" rel="noopener noreferrer" aria-label="{t["tg"]}" title="{t["tg"]}">{ic("telegram")}</a><a href="{X}" target="_blank" rel="noopener noreferrer" aria-label="X" title="X">{ic("x")}</a><button class="discord" data-id="{DISCORD}" data-done="{t["done"]}" aria-label="{t["copy"]}: {DISCORD}" title="Discord: {DISCORD}">{ic("discord")}</button>'
+    social=f'<a href="{GITHUB}" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">{ic("github")}</a><a href="{TELEGRAM}" target="_blank" rel="noopener noreferrer" aria-label="{t["tg"]}" title="{t["tg"]}">{ic("telegram")}</a><a href="{X}" target="_blank" rel="noopener noreferrer" aria-label="X" title="X">{ic("x")}</a><a href="https://discord.gg/pbYJfBNGqv" target="_blank" rel="noopener noreferrer" aria-label="Discord" title="Discord">{ic("discord")}</a>'
     keys=[["html5","css3"],["git","github"],["javascript"],["react","typescript"],["nodedotjs"],"👑"]
     skill=lambda i,n:f'<li><span class="logos" aria-hidden="true">{keys[i] if isinstance(keys[i],str) else "".join(f"<b class={k}>{ic(k)}</b>" for k in keys[i])}</span><span>{n}</span></li>'
     x=dict(road="Learning quest",sub="Every skill is a level. Unlock them one by one.",lv="Level",lock="Locked",now="Playing now",notes="Learning notes",soon="The first note is on its way 🐾",cat="Ask the cat",meow="Meow!",nudge="Meow! I can help you… if you pet me 🐾",work="Showcase",all="All",code="Code and games",web="Web design",concept="Concept design",open="Open live demo",
@@ -77,11 +77,11 @@ for l,t in T.items():
 <header><a href="#main" aria-label="EDI"><img src="../assets/img/logo.png" alt="EDI" class="brand"></a>
 <button class="menu" aria-expanded="false"aria-label="{t["menu"]}">☰</button><nav>{links}</nav><button class="theme" type="button" aria-label="{"Light / dark mode" if l=="en" else "حالت روشن / تاریک"}"><span></span></button><div class="lang">{sw}</div></header>
 <main id="main">
-<section class="hero"><canvas id="net" aria-hidden="true"></canvas><div><h1 data-alt="{x["alt"]}">{t["h1"]}</h1><p>{t["lead"]}</p><a class="btn" href="#projects">{t["cta"]}</a> <a class="btn ghost" href="#contact">{t["cta2"]}</a></div>
+<section class="hero"><canvas id="net" aria-hidden="true"></canvas><div><h1 data-alt="{x["alt"]}">{t["h1"]}</h1><p>{t["lead"]}</p><a class="btn" href="#showcase">{t["cta"]}</a> <a class="btn ghost" href="#contact">{t["cta2"]}</a></div>
 <img src="../assets/img/logo.png" alt="" class="mark"></section>
 <section id="about"><h2>{N[0]}</h2><div class="aboutgrid"><img class="me" src="../assets/img/me.jpg" alt="{x["me"]}" width="260" height="260" loading="lazy"><div>{"".join(f"<p>{p}</p>" for p in t["about"])}</div></div></section>
 <section id="skills"><h2>{N[1]} · {x["road"]}</h2><p>{x["sub"]}</p><ol class="road">{road}</ol></section>
-<section id="projects"><h2>{x["work"]}</h2>{ban}</section>
+<section id="showcase"><h2>{x["work"]}</h2>{ban}</section>
 <section id="education"><h2>{N[3]}</h2><ol class="timeline">{"".join(f'<li class="reveal {"now" if i==0 else "done"}"><i aria-hidden="true">{"🚀" if i==0 else "🎓"}</i><h3>{a}</h3><span class="badge">{b}</span></li>' for i,(a,b) in enumerate(t["edu"]))}</ol></section>
 {extra}
 <section id="contact"><h2>{N[4]}</h2><p>{t["contact"]}</p><div class="social">{social}</div></section>

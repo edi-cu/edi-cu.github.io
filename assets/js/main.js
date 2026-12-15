@@ -34,3 +34,17 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 })();
 
 try { localStorage.setItem('edi-lang', document.documentElement.lang) } catch {}
+
+// keep the address hash in sync with the section you are viewing
+if (location.hash === '#projects') { history.replaceState(null, '', location.pathname + '#showcase'); addEventListener('load', () => document.getElementById('showcase').scrollIntoView()) }
+const spy = [...document.querySelectorAll('main section[id]')];
+let ticking = false;
+addEventListener('scroll', () => {
+  if (ticking) return; ticking = true;
+  requestAnimationFrame(() => {
+    ticking = false;
+    let id = '';
+    if (scrollY > 200) spy.forEach(s => { if (s.getBoundingClientRect().top <= 140) id = s.id });
+    if (location.hash !== (id ? '#' + id : '') && (id || location.hash)) history.replaceState(null, '', location.pathname + location.search + (id ? '#' + id : ''));
+  });
+}, {passive: true});
