@@ -62,6 +62,7 @@ python -m http.server 8000   # then open http://localhost:8000
 [![Telegram](https://img.shields.io/badge/Telegram-26a5e4?logo=telegram&logoColor=white)](https://t.me/Edi_cu)
 [![X](https://img.shields.io/badge/-000000?logo=x&logoColor=white)](https://x.com/_mobinz_)
 [![Discord](https://img.shields.io/badge/Discord-5865f2?logo=discord&logoColor=white)](https://discord.gg/pbYJfBNGqv)
+[![email](https://img.shields.io/badge/Email-D14836?logo=gmail&logoColor=white)](mailto:‪edicore.official@gmail.com‬‏)
 
 ---
 
